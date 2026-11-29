@@ -178,16 +178,16 @@ const AboutPage = () => {
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 rounded-sm bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700 text-center">
                 <div>
-                  <h3 className="text-xl font-bold text-primary">99.9%</h3>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-body-color dark:text-gray-400">Uptime Reliability</p>
+                  <h3 className="text-xl font-bold text-primary">8</h3>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-body-color dark:text-gray-400">Capability Pillars</p>
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-black dark:text-white">24/7</h3>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-body-color dark:text-gray-400">Active Monitoring</p>
+                  <h3 className="text-xl font-bold text-black dark:text-white">7</h3>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-body-color dark:text-gray-400">PDPA Phases</p>
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-black dark:text-white">15+</h3>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-body-color dark:text-gray-400">Sectors Served</p>
+                  <h3 className="text-xl font-bold text-black dark:text-white">3</h3>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-body-color dark:text-gray-400">Active Licences</p>
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-primary">ISO</h3>

@@ -3,45 +3,45 @@ import { Blog } from "@/types/blog";
 const blogData: Blog[] = [
   {
     id: 1,
-    title: "Best UI components for modern websites",
+    title: "Getting started with Tanzania's Personal Data Protection Act",
     paragraph:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras sit amet dictum neque, laoreet dolor.",
+      "The PDPA 2022 introduced registration duties, data-controller obligations and enforcement powers. Here is a plain-language map of the law's main requirements and where most organisations should begin.",
     image: "/images/blog/blog-01.jpg",
     author: {
-      name: "Samuyl Joshi",
-      image: "/images/blog/author-03.png",
-      designation: "Graphic Designer",
+      name: "PrimeMatrix Editorial Team",
+      image: "/images/blog/author-team.jpg",
+      designation: "Data Protection & Compliance",
     },
-    tags: ["creative"],
-    publishDate: "2025",
+    tags: ["Data Privacy"],
+    publishDate: "2026",
   },
   {
     id: 2,
-    title: "9 simple ways to improve your design skills",
+    title: "CCTV and the PDPA: capturing footage responsibly",
     paragraph:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras sit amet dictum neque, laoreet dolor.",
+      "Security cameras are everywhere — but footage of identifiable people is personal data. A practical look at signage, retention periods, access control and lawful sharing of CCTV recordings.",
     image: "/images/blog/blog-02.jpg",
     author: {
-      name: "Musharof Chy",
-      image: "/images/blog/author-02.png",
-      designation: "Content Writer",
+      name: "PrimeMatrix Editorial Team",
+      image: "/images/blog/author-team.jpg",
+      designation: "Security Operations",
     },
-    tags: ["computer"],
-    publishDate: "2025",
+    tags: ["Security"],
+    publishDate: "2026",
   },
   {
     id: 3,
-    title: "Tips to quickly improve your coding speed.",
+    title: "A practical backup checklist for small institutions",
     paragraph:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras sit amet dictum neque, laoreet dolor.",
+      "Ransomware, power events and human error remain the everyday threats. Seven questions that tell you within an hour whether your backups would actually survive a bad week.",
     image: "/images/blog/blog-03.jpg",
     author: {
-      name: "Lethium Deo",
-      image: "/images/blog/author-03.png",
-      designation: "Graphic Designer",
+      name: "PrimeMatrix Editorial Team",
+      image: "/images/blog/author-team.jpg",
+      designation: "Infrastructure & Networking",
     },
-    tags: ["design"],
-    publishDate: "2025",
+    tags: ["Infrastructure"],
+    publishDate: "2026",
   },
 ];
 export default blogData;
