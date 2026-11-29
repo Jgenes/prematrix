@@ -4,8 +4,8 @@ import Contact from "@/components/Contact";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact & Support | Primematrix Tanzania Limited",
-  description: "Get in touch with Primematrix for institutional support, technical inquiries, and professional consulting services in Tanzania.",
+  title: "Contact & Support",
+  description: "Get in touch with PrimeMatrix Tanzania for institutional support, technical inquiries, and professional consulting services.",
 };
 
 const ContactPage = () => {

@@ -8,77 +8,46 @@ const Breadcrumb = ({
   description: string;
 }) => {
   return (
-    <>
-      {/* Nimeongeza font-sans na antialiased hapa juu */}
-      <section className="relative z-10 overflow-hidden pt-28 lg:pt-[150px] font-sans antialiased">
-        <div className="container">
-          <div className="-mx-4 flex flex-wrap items-center">
-            <div className="w-full px-4 md:w-8/12 lg:w-7/12">
-              <div className="mb-8 max-w-[570px] md:mb-0 lg:mb-12">
-                {/* Heading: text-xl hadi 3xl, uppercase, font-bold kama kule Academy */}
-                <h1 className="mb-5 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-3xl uppercase tracking-tight">
-                  {pageName}
-                </h1>
-                {/* Description: text-sm, font-medium, rangi ya kijivu (gray-400) kulingana na muundo wetu */}
-                <p className="text-sm font-medium leading-relaxed text-body-color dark:text-gray-400">
-                  {description}
-                </p>
-              </div>
-            </div>
-            <div className="w-full px-4 md:w-4/12 lg:w-5/12">
-              <div className="text-end">
-                <ul className="flex items-center md:justify-end">
-                  <li className="flex items-center">
-                    <Link
-                      href="/"
-                      // Nav links sasa ni text-[10px] na uppercase tracking-widest kama tulivyofanya kwenye Cards
-                      className="pr-1 text-[10px] font-bold uppercase tracking-widest text-body-color hover:text-primary transition-all"
-                    >
-                      Home
-                    </Link>
-                    <span className="mr-3 block h-2 w-2 rotate-45 border-r-2 border-t-2 border-body-color opacity-20"></span>
-                  </li>
-                  <li className="text-[10px] font-bold uppercase tracking-widest text-primary">
-                    {pageName}
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
+    <section className="relative z-10 overflow-hidden bg-charcoal pb-14 pt-[120px] font-sans antialiased md:pb-16 md:pt-[140px]">
+      {/* ring motif */}
+      <svg
+        className="pointer-events-none absolute -right-28 -top-28 h-[380px] w-[380px] opacity-[0.12]"
+        viewBox="0 0 380 380"
+        fill="none"
+        aria-hidden="true"
+      >
+        <circle cx="190" cy="190" r="160" stroke="#C9CDD2" strokeWidth="2" />
+        <path d="M190 30a160 160 0 0 0 0 320" stroke="#2F6FD0" strokeWidth="12" strokeLinecap="round" />
+      </svg>
 
-        {/* --- Background SVGs (Zimebaki kusaidia design) --- */}
-        <div>
-          <span className="absolute left-0 top-0 z-[-1]">
-            <svg width="287" height="254" viewBox="0 0 287 254" fill="none">
-              <path opacity="0.1" d="M286.5 0.5L-14.5 254.5V69.5L286.5 0.5Z" fill="url(#paint0_linear_111:578)" />
-              <defs>
-                <linearGradient id="paint0_linear_111:578" x1="-40.5" y1="117" x2="301.926" y2="-97.1485" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#4A6CF7" />
-                  <stop offset="1" stopColor="#4A6CF7" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-            </svg>
-          </span>
-          <span className="absolute right-0 top-0 z-[-1]">
-            <svg width="628" height="258" viewBox="0 0 628 258" fill="none">
-              <path opacity="0.1" d="M669.125 257.002L345.875 31.9983L524.571 -15.8832L669.125 257.002Z" fill="url(#paint0_linear_0:1)" />
-              <path opacity="0.1" d="M0.0716344 182.78L101.988 -15.0769L142.154 81.4093L0.0716344 182.78Z" fill="url(#paint1_linear_0:1)" />
-              <defs>
-                <linearGradient id="paint0_linear_0:1" x1="644" y1="221" x2="429.946" y2="37.0429" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#4A6CF7" />
-                  <stop offset="1" stopColor="#4A6CF7" stopOpacity="0" />
-                </linearGradient>
-                <linearGradient id="paint1_linear_0:1" x1="18.3648" y1="166.016" x2="105.377" y2="32.3398" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#4A6CF7" />
-                  <stop offset="1" stopColor="#4A6CF7" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-            </svg>
-          </span>
+      <div className="container">
+        <div className="max-w-[760px]">
+          <h1 className="mb-4 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-[36px]">
+            {pageName}
+          </h1>
+          <p className="text-sm leading-relaxed text-silver md:text-[15px]">{description}</p>
+
+          <nav aria-label="Breadcrumb" className="mt-6">
+            <ol className="flex flex-wrap items-center gap-2.5 text-[10.5px] font-bold uppercase tracking-[0.16em]">
+              <li>
+                <Link
+                  href="/"
+                  className="text-accent-light transition-colors hover:text-white"
+                >
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true" className="text-silver/50">
+                /
+              </li>
+              <li className="text-silver" aria-current="page">
+                {pageName}
+              </li>
+            </ol>
+          </nav>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 };
 

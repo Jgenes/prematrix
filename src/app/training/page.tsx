@@ -103,7 +103,7 @@ const TrainingAcademyPage = () => {
 
   return (
     <div className="bg-white dark:bg-gray-dark font-sans antialiased text-gray-700 dark:text-gray-300">
-      <section className="relative overflow-hidden border-b border-gray-100 py-16 dark:border-gray-800 md:py-24">
+      <section className="relative overflow-hidden border-b border-gray-100 pb-16 pt-32 dark:border-gray-800 md:pb-24 md:pt-44">
         <div className="container max-w-[1150px]">
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">

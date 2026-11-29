@@ -1,8 +1,8 @@
 "use client";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import Logo from "@/components/Logo";
 import ThemeToggler from "./ThemeToggler";
 import menuData from "./menuData";
 
@@ -12,15 +12,11 @@ const Header = () => {
 
   const [sticky, setSticky] = useState(false);
   const handleStickyNavbar = () => {
-    if (window.scrollY >= 80) {
-      setSticky(true);
-    } else {
-      setSticky(false);
-    }
+    setSticky(window.scrollY >= 24);
   };
 
   useEffect(() => {
-    window.addEventListener("scroll", handleStickyNavbar);
+    window.addEventListener("scroll", handleStickyNavbar, { passive: true });
     return () => window.removeEventListener("scroll", handleStickyNavbar);
   }, []);
 
@@ -31,115 +27,203 @@ const Header = () => {
 
   const usePathName = usePathname();
 
+  const linkClass = (path?: string) =>
+    `inline-flex items-center px-1 text-[11.5px] font-bold uppercase tracking-[0.14em] transition-colors duration-200 ${
+      path && usePathName === path
+        ? "text-primary dark:text-accent-light"
+        : "text-charcoal hover:text-primary dark:text-white/75 dark:hover:text-white"
+    }`;
+
   return (
-    <>
-      <header
-        className={`header font-sans antialiased top-0 left-0 z-40 flex w-full items-center ${
-          sticky
-            ? "dark:bg-gray-dark dark:shadow-sticky-dark shadow-sticky fixed z-9999 bg-white/80 backdrop-blur-sm transition"
-            : "absolute bg-transparent"
-        }`}
-      >
-        <div className="container">
-          <div className="relative -mx-4 flex items-center justify-between">
-            <div className="w-60 max-w-full px-4 xl:mr-12">
-              <Link
-                href="/"
-                className={`header-logo block w-full ${sticky ? "py-5 lg:py-2" : "py-8"}`}
-              >
-                <Image
-                  src="/images/logo/logo.png"
-                  alt="Primematrix"
-                  width={120}
-                  height={30}
-                  className="dark:hidden w-auto h-8"
-                  priority
-                />
-                <Image
-                  src="/images/logo/logo.png"
-                  alt="Primematrix"
-                  width={120}
-                  height={30}
-                  className="hidden w-auto h-8 dark:block"
-                  priority
-                />
-              </Link>
-            </div>
-            <div className="flex w-full items-center justify-between px-4">
-              <div>
-                <button
-                  onClick={navbarToggleHandler}
-                  id="navbarToggler"
-                  aria-label="Mobile Menu"
-                  className="ring-primary absolute top-1/2 right-4 block translate-y-[-50%] rounded-lg px-3 py-[6px] focus:ring-2 lg:hidden"
-                >
-                  <span className={`relative my-1.5 block h-0.5 w-[30px] bg-black transition-all duration-300 dark:bg-white ${navbarOpen ? "top-[7px] rotate-45" : ""}`} />
-                  <span className={`relative my-1.5 block h-0.5 w-[30px] bg-black transition-all duration-300 dark:bg-white ${navbarOpen ? "opacity-0" : ""}`} />
-                  <span className={`relative my-1.5 block h-0.5 w-[30px] bg-black transition-all duration-300 dark:bg-white ${navbarOpen ? "top-[-8px] -rotate-45" : ""}`} />
-                </button>
-                <nav
-                  id="navbarCollapse"
-                  className={`navbar border-body-color/50 dark:border-body-color/20 dark:bg-dark absolute right-0 z-30 w-[250px] rounded border-[.5px] bg-white px-6 py-4 duration-300 lg:visible lg:static lg:w-auto lg:border-none lg:!bg-transparent lg:p-0 lg:opacity-100 ${
-                    navbarOpen ? "visibility top-full opacity-100" : "invisible top-[120%] opacity-0"
-                  }`}
-                >
-                  <ul className="block lg:flex lg:space-x-10">
-                    {menuData.map((menuItem, index) => (
-                      <li key={index} className="group relative">
-                        {menuItem.path ? (
+    <header
+      className={`font-sans antialiased fixed top-0 left-0 z-40 w-full transition-shadow duration-300 ${
+        sticky
+          ? "bg-white/95 shadow-[0_1px_0_0_rgba(201,205,210,0.6),0_8px_24px_-12px_rgba(18,23,35,0.18)] backdrop-blur-md dark:bg-gray-dark/95 dark:shadow-[0_1px_0_0_rgba(255,255,255,0.08)]"
+          : "bg-white dark:bg-gray-dark"
+      } border-b border-silver/50 dark:border-white/10`}
+    >
+      <div className="container">
+        <div className="relative flex items-center justify-between py-3.5 lg:py-4">
+          {/* Logo lockup */}
+          <Link href="/" className="shrink-0" aria-label="PrimeMatrix Tanzania — Home">
+            <Logo height={44} variant="dark" className="dark:hidden" />
+            <span className="hidden dark:block">
+              <Logo height={44} variant="light" />
+            </span>
+          </Link>
+
+          {/* Desktop navigation */}
+          <nav className="hidden lg:block" aria-label="Main">
+            <ul className="flex items-center gap-7 xl:gap-9">
+              {menuData.map((menuItem, index) => (
+                <li key={index} className="group relative">
+                  {menuItem.path ? (
+                    <Link href={menuItem.path} className={`${linkClass(menuItem.path)} py-6`}>
+                      {menuItem.title}
+                    </Link>
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => handleSubmenu(index)}
+                        aria-expanded={openIndex === index}
+                        className={`${linkClass()} group flex cursor-pointer items-center gap-1 py-6`}
+                      >
+                        {menuItem.title}
+                        <svg
+                          className={`mt-px h-2.5 w-2.5 transition-transform duration-200 ${
+                            openIndex === index ? "rotate-180" : ""
+                          }`}
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="3"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                      </button>
+                      <div
+                        className={`absolute left-0 top-full z-50 min-w-[260px] rounded-md border border-silver/60 bg-white p-2 shadow-[0_16px_40px_-16px_rgba(18,23,35,0.25)] transition-all duration-200 dark:border-white/10 dark:bg-gray-dark ${
+                          openIndex === index
+                            ? "visible translate-y-0 opacity-100"
+                            : "invisible -translate-y-1 opacity-0"
+                        }`}
+                      >
+                        {menuItem.submenu?.map((submenuItem, subIndex) => (
                           <Link
-                            href={menuItem.path}
-                            className={`flex py-2 text-[11px] font-bold uppercase tracking-widest lg:mr-0 lg:inline-flex lg:px-0 lg:py-6 ${
-                              usePathName === menuItem.path
-                                ? "text-primary dark:text-white"
-                                : "text-dark hover:text-primary dark:text-white/70 dark:hover:text-white"
-                            }`}
+                            href={submenuItem.path || "#"}
+                            key={subIndex}
+                            onClick={() => setOpenIndex(-1)}
+                            className="block rounded px-3.5 py-2.5 text-[12px] font-semibold tracking-wide text-charcoal transition-colors hover:bg-mist hover:text-primary dark:text-white/75 dark:hover:bg-white/5 dark:hover:text-white"
                           >
-                            {menuItem.title}
+                            {submenuItem.title}
                           </Link>
-                        ) : (
-                          <>
-                            <p
-                              onClick={() => handleSubmenu(index)}
-                              className="text-dark group-hover:text-primary flex cursor-pointer items-center justify-between py-2 text-[11px] font-bold uppercase tracking-widest lg:mr-0 lg:inline-flex lg:px-0 lg:py-6 dark:text-white/70 dark:group-hover:text-white"
-                            >
-                              {menuItem.title}
-                              <span className="pl-1">
-                                <svg width="15" height="14" viewBox="0 0 25 24">
-                                  <path fillRule="evenodd" clipRule="evenodd" d="M6.29289 8.8427C6.68342 8.45217 7.31658 8.45217 7.70711 8.8427L12 13.1356L16.2929 8.8427C16.6834 8.45217 17.3166 8.45217 17.7071 8.8427C18.0976 9.23322 18.0976 9.86639 17.7071 10.2569L12 15.964L6.29289 10.2569C5.90237 9.86639 5.90237 9.23322 6.29289 8.8427Z" fill="currentColor" />
-                                </svg>
-                               </span>
-                            </p>
-                            <div
-                              className={`submenu dark:bg-dark relative top-full left-0 rounded-sm bg-white transition-all duration-300 lg:invisible lg:absolute lg:top-[110%] lg:block lg:w-[250px] lg:p-4 lg:opacity-0 lg:shadow-lg lg:group-hover:visible lg:group-hover:top-full lg:group-hover:opacity-100 ${
-                                openIndex === index ? "block" : "hidden"
-                              }`}
-                            >
-                              {menuItem.submenu && menuItem.submenu.map((submenuItem, subIndex) => (
-                                <Link
-                                  href={submenuItem.path || "#"}
-                                  key={subIndex}
-                                  className="text-dark hover:text-primary block rounded-sm py-2 text-[10px] font-bold uppercase tracking-widest lg:px-3 dark:text-white/70 dark:hover:text-white"
-                                >
-                                  {submenuItem.title}
-                                </Link>
-                              ))}
-                            </div>
-                          </>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              </div>
-              <div className="flex items-center justify-end pr-16 lg:pr-0">
-                <ThemeToggler />
-              </div>
-            </div>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Actions */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link
+              href="/contact"
+              className="hidden rounded-sm bg-primary px-5 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-white shadow-sm transition-all duration-200 hover:bg-primary-dark hover:shadow-md sm:inline-flex"
+            >
+              Request Consultation
+            </Link>
+            <ThemeToggler />
+
+            {/* Mobile toggle */}
+            <button
+              onClick={navbarToggleHandler}
+              id="navbarToggler"
+              aria-label="Toggle navigation menu"
+              aria-expanded={navbarOpen}
+              className="ring-primary flex h-10 w-10 items-center justify-center rounded-lg ring-2 ring-offset-2 lg:hidden dark:ring-offset-gray-dark"
+            >
+              <span
+                className={`relative block h-0.5 w-6 bg-charcoal transition-all duration-300 dark:bg-white ${
+                  navbarOpen ? "top-[4px] rotate-45" : ""
+                }`}
+              />
+              <span
+                className={`relative mt-1.5 block h-0.5 w-6 bg-charcoal transition-all duration-300 dark:bg-white ${
+                  navbarOpen ? "opacity-0" : ""
+                }`}
+              />
+              <span
+                className={`relative mt-1.5 block h-0.5 w-6 bg-charcoal transition-all duration-300 dark:bg-white ${
+                  navbarOpen ? "-top-[6px] -rotate-45" : ""
+                }`}
+              />
+            </button>
           </div>
+
+          {/* Mobile menu panel */}
+          <nav
+            aria-label="Mobile"
+            className={`absolute left-0 right-0 top-full z-50 rounded-b-md border-b border-silver/60 bg-white px-5 pb-6 pt-2 shadow-[0_24px_48px_-24px_rgba(18,23,35,0.35)] transition-all duration-300 lg:hidden dark:border-white/10 dark:bg-gray-dark ${
+              navbarOpen
+                ? "visible translate-y-0 opacity-100"
+                : "invisible -translate-y-2 opacity-0"
+            }`}
+          >
+            <ul className="divide-y divide-silver/40 dark:divide-white/10">
+              {menuData.map((menuItem, index) => (
+                <li key={index} className="py-1">
+                  {menuItem.path ? (
+                    <Link
+                      href={menuItem.path}
+                      onClick={() => setNavbarOpen(false)}
+                      className={`block py-3 text-[12px] font-bold uppercase tracking-[0.14em] ${
+                        usePathName === menuItem.path
+                          ? "text-primary dark:text-accent-light"
+                          : "text-charcoal dark:text-white/80"
+                      }`}
+                    >
+                      {menuItem.title}
+                    </Link>
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => handleSubmenu(index)}
+                        className="flex w-full items-center justify-between py-3 text-[12px] font-bold uppercase tracking-[0.14em] text-charcoal dark:text-white/80"
+                      >
+                        {menuItem.title}
+                        <svg
+                          className={`h-3 w-3 transition-transform ${
+                            openIndex === index ? "rotate-180" : ""
+                          }`}
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="3"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                      </button>
+                      {openIndex === index && (
+                        <ul className="mb-2 space-y-1 border-l-2 border-primary/40 pl-4">
+                          {menuItem.submenu?.map((submenuItem, subIndex) => (
+                            <li key={subIndex}>
+                              <Link
+                                href={submenuItem.path || "#"}
+                                onClick={() => setNavbarOpen(false)}
+                                className="block py-2 text-[12.5px] font-medium text-body-color transition-colors hover:text-primary dark:text-gray-300"
+                              >
+                                {submenuItem.title}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/contact"
+              onClick={() => setNavbarOpen(false)}
+              className="mt-4 block rounded-sm bg-primary px-5 py-3.5 text-center text-[12px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-primary-dark"
+            >
+              Request Consultation
+            </Link>
+          </nav>
         </div>
-      </header>
-    </>
+      </div>
+    </header>
   );
 };
 
