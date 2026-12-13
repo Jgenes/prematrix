@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import BrandLockup from "@/components/BrandLockup";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -15,7 +15,7 @@ export default function Header() {
 
   return <header className="site-header">
     <div className="site-header-inner">
-      <Link href="/" className="site-logo" aria-label="PrimeMatrix home"><Image src="/images/logo/logo.png" alt="PrimeMatrix Tanzania" width={145} height={42} priority /></Link>
+      <BrandLockup />
       <nav id="main-navigation" className={`site-nav ${open ? "is-open" : ""}`} aria-label="Main navigation">
         <ul>{menuData.map((item, index) => <li className="site-nav-item" key={item.id}>
           {item.path ? <Link className={pathname === item.path ? "active" : ""} href={item.path} onClick={() => setOpen(false)}>{item.title}</Link> : <>
