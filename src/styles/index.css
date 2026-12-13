@@ -204,3 +204,16 @@ footer{background:#101b30!important;color:#d8e1f1} footer h2,footer .text-black,
 /* Clip native scrollbar space in browsers that ignore scrollbar styling, while retaining touch and keyboard scrolling. */
 .card-carousel-window{overflow:hidden}
 .card-carousel-window .card-carousel-track{margin-bottom:-24px;padding-bottom:39px}
+
+/* Keep adjacent homepage sections connected without stacking large vertical gutters. */
+.flagship-section{padding-bottom:48px}
+.solutions-section{padding-top:48px;padding-bottom:56px}
+.value-section{padding-top:56px;padding-bottom:56px}
+.clients-section{padding-top:56px;padding-bottom:56px}
+.leadership-section{padding-top:56px}
+@media(max-width:700px){
+  .flagship-section{padding-bottom:32px}
+  .solutions-section{padding-top:32px;padding-bottom:40px}
+  .value-section,.clients-section{padding-top:40px;padding-bottom:40px}
+  .leadership-section{padding-top:40px}
+}
