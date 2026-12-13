@@ -1,0 +1,69 @@
+/* Agriculture content only. The shared breadcrumb and homepage are intentionally untouched. */
+.agriculture-page { --agri-blue:#4a6cf7; --agri-ink:#101b35; }
+.agriculture-page section { scroll-margin-top:100px; }
+.agri-jump { background:#fff; border-bottom:1px solid #e6ebf4; }
+.agri-jump > div { max-width:1150px; margin:auto; padding:19px 20px; display:flex; align-items:center; gap:32px; overflow-x:auto; }
+.agri-jump span { color:#8994a9; font-size:10px; font-weight:800; letter-spacing:.12em; white-space:nowrap; margin-right:auto; }
+.agri-jump a { color:#47556d; font-size:12px; font-weight:700; white-space:nowrap; }
+.agri-jump a:hover { color:var(--agri-blue); }
+.agri-intro { background:linear-gradient(145deg,#fff 48%,#f1f4ff 100%); }
+.agri-intro h1 { max-width:620px; font-size:clamp(36px,4.2vw,58px); letter-spacing:-.055em; }
+.agri-intro-panel { background:#111d36; color:#fff; padding:36px; border-radius:20px; box-shadow:0 25px 60px rgba(31,48,99,.17); }
+.agri-intro-panel h2 { color:#fff; }
+.agri-intro-panel p:not(.text-primary) { color:#c7d1e5; }
+.agri-intro-panel .text-primary { color:#aebfff; }
+.agri-intro-panel .space-y-5 > div { border-top:1px solid rgba(255,255,255,.12); padding-top:18px; }
+.agri-panel-heading { display:flex; align-items:center; gap:9px; color:#c7d3f0; font-size:10px; letter-spacing:.12em; font-weight:700; border-bottom:1px solid rgba(255,255,255,.12); padding-bottom:20px; margin-bottom:28px; }
+.agri-panel-dot { width:8px; height:8px; border-radius:50%; background:#8fa5ff; }
+.agri-panel-live { margin-left:auto; color:#aebfff; }
+.agriculture-page section h2 { letter-spacing:-.04em; line-height:1.15; }
+.agri-challenges .grid { gap:0; border-top:1px solid #dce3f0; border-bottom:1px solid #dce3f0; }
+.agri-challenges article { background:transparent; border-radius:0; padding:26px 24px 26px 0; }
+.agri-challenges article h3 { color:#172440; font-size:17px; }
+.agri-solution .industry-capabilities { gap:16px; border:0; }
+.agri-solution .industry-capabilities article { position:relative; display:grid; grid-template-columns:46px 1fr; gap:16px; padding:28px; background:#f5f7fc; border:1px solid #e9eef7; border-radius:16px; }
+.agri-solution .industry-cap-number { position:absolute; right:23px; top:22px; color:#97a4c0; }
+.agri-solution .industry-cap-icon { width:46px; height:46px; }
+.agri-solution .industry-capabilities h3 { padding-right:24px; }
+.agri-technical { background:#f8faff; }
+.agri-technical details { background:#fff; border-color:#e1e8f4; border-radius:12px; }
+.agri-technical summary { padding:24px; }
+.agri-technical summary:focus-visible,.agri-jump a:focus-visible { outline:3px solid #4a6cf7; outline-offset:3px; }
+.agri-implementation { background:#111d36; color:white; }
+.agri-implementation h2,.agri-implementation .industry-phase-list h3 { color:white; }
+.agri-implementation > div > p:not(.text-primary),.agri-implementation .industry-phase-list p { color:#c5d0e3; }
+.agri-implementation .industry-phase-list,.agri-implementation .industry-phase-list li { border-color:#35415b; }
+.agri-implementation .industry-phase-number,.agri-implementation .industry-phase-label,.agri-implementation .industry-phase-icon { color:#aabaff; }
+.agri-implementation .industry-phase-list li { padding:30px 0; }
+.agri-implementation .industry-phase-list + div { border-radius:14px; }
+.agri-command .grid { gap:0 32px; border-top:1px solid #dce3f0; }
+.agri-command article { padding:24px 0; border-left:0; border-bottom:1px solid #dce3f0; }
+.agri-command article h3:before { content:'↗'; display:inline-grid; place-items:center; width:30px; height:30px; margin-right:12px; border-radius:9px; background:#e9edff; color:#4a6cf7; }
+.agri-workflow { background:#f5f7fc; }
+.agri-workflow ol { gap:0; }
+.agri-workflow li { padding:22px 18px 0 0; }
+.agri-workflow li > span { display:inline-grid; place-items:center; width:34px; height:34px; background:#e5ebff; border-radius:50%; }
+.agri-benefits { background:#fff; }
+.agri-benefits .grid { gap:1px; background:#e3e9f3; border:1px solid #e3e9f3; border-radius:16px; overflow:hidden; }
+.agri-benefits article { border-radius:0; padding:30px; }
+.agri-closing { background:#edf1ff; }
+.dark .agri-jump { background:#141c2e; border-color:#34415a; }
+.dark .agri-jump a { color:#d0d9e9; }
+.dark .agri-intro { background:linear-gradient(145deg,#171d2b,#202d4e); }
+.dark .agri-intro-panel { background:#111d36; }
+.dark .agri-challenges article { background:transparent; }
+.dark .agri-challenges article h3 { color:#fff; }
+.dark .agri-solution .industry-capabilities article,.dark .agri-technical details { background:#222d42; border-color:#38455e; }
+.dark .agri-technical,.dark .agri-workflow { background:#171f30; }
+.dark .agri-benefits { background:#1d2536; }
+.dark .agri-benefits .grid { background:#38455e; border-color:#38455e; }
+.dark .agri-benefits article { background:#222d42; }
+.dark .agri-closing { background:#202c48; }
+@media(max-width:767px) {
+ .agri-jump > div { gap:22px; padding:16px 20px; }
+ .agri-jump span { display:none; }
+ .agri-intro-panel { padding:25px; }
+ .agri-challenges article { padding:22px 0; border-bottom:1px solid #dce3f0; }
+ .agri-solution .industry-capabilities article { grid-template-columns:42px 1fr; padding:22px; }
+ .agri-workflow li { padding-bottom:22px; }
+}

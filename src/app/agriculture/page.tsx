@@ -35,9 +35,10 @@ const steps = [
 
 export default function AgriculturePage() {
   return (
-    <main className="bg-white font-sans text-gray-700 antialiased dark:bg-gray-dark dark:text-gray-300">
+    <main className="agriculture-page bg-white font-sans text-gray-700 antialiased dark:bg-gray-dark dark:text-gray-300">
       <Breadcrumb pageName="Smart Agriculture IoT" description="A connected foundation for more visible, efficient and data-driven agricultural operations." />
-      <section className="redesign-section service-section border-b border-gray-100 py-16 dark:border-gray-800 md:py-24">
+      <nav className="agri-jump" aria-label="On this page"><div><span>EXPLORE THE SOLUTION</span><a href="#farm-challenges">The challenge</a><a href="#farm-solution">Capabilities</a><a href="#implementation">Implementation</a><a href="#farm-command">Agri-SOC</a></div></nav>
+      <section className="agri-intro redesign-section service-section border-b border-gray-100 py-16 dark:border-gray-800 md:py-24">
         <div className="container grid max-w-[1150px] items-center gap-12 lg:grid-cols-2">
           <div>
             <span className="mb-4 inline-block rounded bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-primary">Connected agriculture</span>
@@ -48,8 +49,8 @@ export default function AgriculturePage() {
               <a href="#implementation" className="rounded-xl border border-gray-300 px-7 py-4 text-xs font-bold uppercase tracking-wider text-black transition hover:border-primary dark:border-gray-700 dark:text-white">Explore the phases</a>
             </div>
           </div>
-          <div className="rounded-xl bg-gray-50 p-8 dark:bg-gray-900 sm:p-10">
-            <p className="mb-5 text-xs font-bold uppercase tracking-widest text-primary">From field to decision</p>
+          <div className="agri-intro-panel rounded-xl bg-gray-50 p-8 dark:bg-gray-900 sm:p-10">
+            <div className="agri-panel-heading"><span className="agri-panel-dot" /> CONNECTED FARM OVERVIEW <span className="agri-panel-live">CONCEPT</span></div><p className="mb-5 text-xs font-bold uppercase tracking-widest text-primary">From field to decision</p>
             <div className="space-y-5">
               {[{ icon: FiMapPin, title: "See what is happening", text: "Capture activity and conditions across farm zones." }, { icon: FiActivity, title: "Identify exceptions", text: "Use monitoring and alerts to respond sooner." }, { icon: FiBarChart2, title: "Act with confidence", text: "Turn operational data into reports and insights." }].map(({ icon: Icon, title, text }) => <div key={title} className="flex gap-4"><Icon className="mt-1 shrink-0 text-2xl text-primary" aria-hidden="true" /><div><h2 className="font-bold text-black dark:text-white">{title}</h2><p className="mt-1 text-sm leading-relaxed text-body-color dark:text-gray-400">{text}</p></div></div>)}
             </div>
@@ -57,7 +58,7 @@ export default function AgriculturePage() {
         </div>
       </section>
       <AgricultureChallenges />
-      <section className="redesign-section service-section py-16 md:py-24">
+      <section id="farm-solution" className="agri-solution redesign-section service-section py-16 md:py-24">
         <div className="container max-w-[1150px]">
           <p className="mb-3 text-xs font-bold uppercase tracking-widest text-primary">The solution</p>
           <h2 className="mb-4 text-3xl font-bold text-black dark:text-white">A connected agricultural ecosystem</h2>
@@ -66,7 +67,7 @@ export default function AgriculturePage() {
         </div>
       </section>
       <AgricultureTechnicalDetails />
-      <section id="implementation" className="redesign-section service-section bg-gray-50 py-16 dark:bg-gray-900 md:py-24">
+      <section id="implementation" className="agri-implementation redesign-section service-section bg-gray-50 py-16 dark:bg-gray-900 md:py-24">
         <div className="container max-w-[1150px]">
           <p className="mb-3 text-xs font-bold uppercase tracking-widest text-primary">A phased approach</p>
           <h2 className="mb-4 text-3xl font-bold text-black dark:text-white">Build the foundation. Expand the intelligence.</h2>
@@ -76,12 +77,12 @@ export default function AgriculturePage() {
         </div>
       </section>
       <AgricultureCommandCentre />
-      <section className="redesign-section service-section py-16 md:py-24"><div className="container max-w-[1150px]">
+      <section className="agri-workflow redesign-section service-section py-16 md:py-24"><div className="container max-w-[1150px]">
         <p className="mb-3 text-xs font-bold uppercase tracking-widest text-primary">Phase one in practice</p><h2 className="mb-4 text-3xl font-bold text-black dark:text-white">A simple workforce workflow</h2><p className="mb-10 max-w-3xl leading-relaxed text-body-color dark:text-gray-300">A practical first step towards more reliable attendance, accountability and operational reporting.</p>
         <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">{steps.map(([title, text], index) => <li key={title} className="border-t-2 border-primary pt-5"><span className="text-xs font-bold text-primary">0{index + 1}</span><h3 className="mb-2 mt-2 font-bold text-black dark:text-white">{title}</h3><p className="text-sm leading-relaxed text-body-color dark:text-gray-400">{text}</p></li>)}</ol>
       </div></section>
       <AgricultureBenefits />
-      <section className="redesign-section service-section border-t border-gray-100 py-16 dark:border-gray-800"><div className="container grid max-w-[1150px] gap-10 md:grid-cols-2"><div><FiLock className="mb-4 text-3xl text-primary" aria-hidden="true" /><h2 className="mb-4 text-2xl font-bold text-black dark:text-white">Security and data protection</h2><p className="text-sm leading-relaxed text-body-color dark:text-gray-300">Operational and employee information needs appropriate safeguards. The proposed approach includes user authentication, role-based access, secure communications and storage, device security, network segmentation where appropriate, encryption, system logging, backups, security monitoring and data protection controls.</p></div><div><h2 className="mb-4 text-2xl font-bold text-black dark:text-white">Designed for better decisions</h2><p className="mb-6 text-sm leading-relaxed text-body-color dark:text-gray-300">Improve visibility and accountability, optimize labor and resources, reduce reporting delays and create a scalable foundation for future smart farming initiatives.</p><Link href="/contact" className="inline-block rounded-xl bg-primary px-7 py-4 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-primary/90">Talk to our team</Link></div></div></section>
+      <section className="agri-closing redesign-section service-section border-t border-gray-100 py-16 dark:border-gray-800"><div className="container grid max-w-[1150px] gap-10 md:grid-cols-2"><div><FiLock className="mb-4 text-3xl text-primary" aria-hidden="true" /><h2 className="mb-4 text-2xl font-bold text-black dark:text-white">Security and data protection</h2><p className="text-sm leading-relaxed text-body-color dark:text-gray-300">Operational and employee information needs appropriate safeguards. The proposed approach includes user authentication, role-based access, secure communications and storage, device security, network segmentation where appropriate, encryption, system logging, backups, security monitoring and data protection controls.</p></div><div><h2 className="mb-4 text-2xl font-bold text-black dark:text-white">Designed for better decisions</h2><p className="mb-6 text-sm leading-relaxed text-body-color dark:text-gray-300">Improve visibility and accountability, optimize labor and resources, reduce reporting delays and create a scalable foundation for future smart farming initiatives.</p><Link href="/contact" className="inline-block rounded-xl bg-primary px-7 py-4 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-primary/90">Talk to our team</Link></div></div></section>
     </main>
   );
 }

@@ -42,7 +42,7 @@ const benefits = [
 ];
 
 export function AgricultureChallenges() {
-  return <section className="bg-gray-50 py-16 dark:bg-gray-900 md:py-24"><div className="container max-w-[1150px]">
+  return <section id="farm-challenges" className="agri-challenges bg-gray-50 py-16 dark:bg-gray-900 md:py-24"><div className="container max-w-[1150px]">
     <p className="mb-3 text-xs font-bold uppercase tracking-widest text-primary">The business challenge</p>
     <h2 className="mb-4 text-3xl font-bold text-black dark:text-white">Better oversight across a growing farm</h2>
     <p className="mb-10 max-w-3xl leading-relaxed text-body-color dark:text-gray-300">Manual supervision and periodic reports remain useful, but on their own may not provide the continuous visibility needed to manage large, geographically dispersed operations.</p>
@@ -51,7 +51,7 @@ export function AgricultureChallenges() {
 }
 
 export function AgricultureTechnicalDetails() {
-  return <section className="border-t border-gray-100 py-16 dark:border-gray-800 md:py-24"><div className="container max-w-[1150px]">
+  return <section className="agri-technical border-t border-gray-100 py-16 dark:border-gray-800 md:py-24"><div className="container max-w-[1150px]">
     <p className="mb-3 text-xs font-bold uppercase tracking-widest text-primary">Solution details</p>
     <h2 className="mb-4 text-3xl font-bold text-black dark:text-white">How the system works</h2>
     <p className="mb-8 max-w-3xl leading-relaxed text-body-color dark:text-gray-300">Explore the monitoring, infrastructure and analytics capabilities proposed for a connected farm. The final design depends on the site assessment and operational requirements.</p>
@@ -60,7 +60,7 @@ export function AgricultureTechnicalDetails() {
 }
 
 export function AgricultureCommandCentre() {
-  return <section className="py-16 md:py-24"><div className="container max-w-[1150px]">
+  return <section id="farm-command" className="agri-command py-16 md:py-24"><div className="container max-w-[1150px]">
     <p className="mb-3 text-xs font-bold uppercase tracking-widest text-primary">Unified command</p><h2 className="mb-4 text-3xl font-bold text-black dark:text-white">Inside the Agri-SOC</h2>
     <p className="mb-10 max-w-3xl leading-relaxed text-body-color dark:text-gray-300">More than a room with screens, the command centre is an operational intelligence platform that correlates information across the four implementation phases to support a coordinated view of the farm.</p>
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{commandCentre.map(([title, text]) => <article key={title} className="border-l-2 border-primary pl-5"><h3 className="mb-2 font-bold text-black dark:text-white">{title}</h3><p className="text-sm leading-relaxed text-body-color dark:text-gray-400">{text}</p></article>)}</div>
@@ -68,7 +68,7 @@ export function AgricultureCommandCentre() {
 }
 
 export function AgricultureBenefits() {
-  return <section className="bg-gray-50 py-16 dark:bg-gray-900 md:py-24"><div className="container max-w-[1150px]">
+  return <section className="agri-benefits bg-gray-50 py-16 dark:bg-gray-900 md:py-24"><div className="container max-w-[1150px]">
     <p className="mb-3 text-xs font-bold uppercase tracking-widest text-primary">Expected benefits</p><h2 className="mb-4 text-3xl font-bold text-black dark:text-white">From operational data to business value</h2>
     <p className="mb-10 max-w-3xl leading-relaxed text-body-color dark:text-gray-300">The proposed solution is intended to support proactive management and a gradual transition to data-driven agriculture.</p>
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{benefits.map(([title, text]) => <article key={title} className="rounded-lg bg-white p-6 dark:bg-gray-dark"><h3 className="mb-2 font-bold text-black dark:text-white">{title}</h3><p className="text-sm leading-relaxed text-body-color dark:text-gray-400">{text}</p></article>)}</div>
