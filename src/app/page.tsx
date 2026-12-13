@@ -1,9 +1,10 @@
-import MDNote from "@/components/About/MDNote";
+import { LeadershipSection, ValueSection } from "@/components/About/MDNote";
 import Brands from "@/components/Brands";
 import ScrollUp from "@/components/Common/ScrollUp";
 import Features from "@/components/Features";
 import Hero from "@/components/Hero";
-import Video from "@/components/Video";
+import ClientStrip from "@/components/Home/ClientStrip";
+import Flagship from "@/components/Home/Flagship";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -12,14 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  return (
-    <>
-      <ScrollUp />
-      <Hero />
-      <Features />
-      <MDNote />
-      <Brands />
-      <Video />
-    </>
-  );
+  return <><ScrollUp /><Hero /><ClientStrip /><Flagship /><Features /><ValueSection /><Brands /><LeadershipSection /></>;
 }

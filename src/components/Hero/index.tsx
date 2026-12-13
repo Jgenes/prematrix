@@ -10,6 +10,6 @@ export default function Hero() {
       </div>
       <div className="new-hero-bottom"><span>SCROLL TO EXPLORE <b>↓</b></span><p>One partner. Integrated expertise.<br />Built for Tanzania.</p><span>01 — 04</span></div>
     </div>
-    <div className="hero-stats-wrap"><div className="container hero-stats"><p>Designed for<br /><strong>critical environments.</strong></p><div><strong>8</strong><span>Capability pillars</span></div><div><strong>7</strong><span>PDPA phases</span></div><div><strong>15+</strong><span>Sectors served</span></div><div><strong>24/7</strong><span>Active monitoring</span></div></div></div>
+    <div className="hero-stats-wrap"><div className="container hero-stats"><p>Designed for<br /><strong>critical environments.</strong></p><div><strong>8</strong><span>Capability pillars</span></div><div><strong>7</strong><span>PDPA phases</span></div><div><strong>ICT</strong><span>Integrated expertise</span></div><div><strong>TZ</strong><span>Local presence</span></div></div></div>
   </section>;
 }
