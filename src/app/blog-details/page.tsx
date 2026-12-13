@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const BlogDetailsPage = () => {
   return (
     <>
-      <section className="pt-[150px] pb-[120px]">
+      <section className="redesign-section editorial-section pt-[150px] pb-[120px]">
         <div className="container">
           <div className="-mx-4 flex flex-wrap justify-center">
             <div className="w-full px-4 lg:w-8/12">
@@ -108,7 +108,7 @@ const BlogDetailsPage = () => {
                     esse cillum dolore eu fugiat nulla pariatur. Excepteur sint
                     occaecat cupidatat.
                   </p>
-                  <div className="mb-10 w-full overflow-hidden rounded-sm">
+                  <div className="mb-10 w-full overflow-hidden rounded-xl">
                     <div className="relative aspect-97/60 w-full sm:aspect-97/44">
                       <Image
                         src="/images/blog/blog-details-02.jpg"

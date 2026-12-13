@@ -119,7 +119,7 @@ const InfrastructureNetworkingPage = () => {
       />
 
       {/* === Technical Problem Space === */}
-      <section className="py-16 md:py-20 border-b border-gray-100 dark:border-gray-800">
+      <section className="redesign-section service-section py-16 md:py-20 border-b border-gray-100 dark:border-gray-800">
         <div className="container max-w-[1150px]">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
@@ -138,13 +138,13 @@ const InfrastructureNetworkingPage = () => {
               <div className="flex flex-wrap gap-4">
                 <Link
                   href="/contact"
-                  className="rounded-sm bg-primary px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-md hover:bg-primary/90 transition-all"
+                  className="rounded-xl bg-primary px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-md hover:bg-primary/90 transition-all"
                 >
                   Schedule Infrastructure Review
                 </Link>
                 <a
                   href="#sla-targets"
-                  className="rounded-sm border border-gray-300 dark:border-gray-700 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-black dark:text-white hover:border-primary transition-all"
+                  className="rounded-xl border border-gray-300 dark:border-gray-700 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-black dark:text-white hover:border-primary transition-all"
                 >
                   View Service Levels (SLAs)
                 </a>
@@ -152,8 +152,8 @@ const InfrastructureNetworkingPage = () => {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="bg-gray-50 dark:bg-gray-800/60 p-8 rounded-sm border border-gray-200 dark:border-gray-700 shadow-lg">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-black dark:text-white mb-4 border-b border-gray-200 dark:border-gray-700 pb-3">
+              <div className="bg-gray-50 dark:bg-gray-800/60 p-8 rounded-xl border border-gray-200 dark:border-gray-700 shadow-lg">
+                <h3 className="text-base font-bold tracking-tight text-black dark:text-white mb-4 border-b border-gray-200 dark:border-gray-700 pb-3">
                   Infrastructure Domains
                 </h3>
                 <ul className="space-y-3 text-xs">
@@ -181,7 +181,7 @@ const InfrastructureNetworkingPage = () => {
       </section>
 
       {/* === Capabilities Grid === */}
-      <section className="py-20 bg-gray-50/50 dark:bg-gray-900/20">
+      <section className="redesign-section service-section py-20 bg-gray-50/50 dark:bg-gray-900/20">
         <div className="container max-w-[1150px]">
           <div className="text-center max-w-[650px] mx-auto mb-16">
             <span className="text-xs font-bold uppercase tracking-[4px] text-primary block mb-2">
@@ -202,14 +202,14 @@ const InfrastructureNetworkingPage = () => {
                   initial="hidden"
                   whileInView="visible"
                   onClick={() => setSelectedDomain(idx)}
-                  className="cursor-pointer bg-white dark:bg-gray-800 p-7 rounded-sm border border-gray-100 dark:border-gray-700 shadow-sm hover:border-primary transition-all group flex flex-col justify-between"
+                  className="cursor-pointer bg-white dark:bg-gray-800 p-7 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm hover:border-primary transition-all group flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
                       <div className="h-10 w-10 rounded bg-primary/10 text-primary flex items-center justify-center">
                         <Icon size={20} />
                       </div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/5 px-2.5 py-1 rounded">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-primary bg-primary/5 px-2.5 py-1 rounded">
                         {cat.tag}
                       </span>
                     </div>
@@ -234,7 +234,7 @@ const InfrastructureNetworkingPage = () => {
       </section>
 
       {/* === Service Levels for Critical Infrastructure (Section 05) === */}
-      <section id="sla-targets" className="py-20 border-t border-gray-100 dark:border-gray-800">
+      <section id="sla-targets" className="redesign-section service-section py-20 border-t border-gray-100 dark:border-gray-800">
         <div className="container max-w-[1150px]">
           <div className="mb-12 border-l-4 border-primary pl-5">
             <span className="text-xs font-bold uppercase tracking-[4px] text-primary block mb-2">Service Guarantees</span>
@@ -246,7 +246,7 @@ const InfrastructureNetworkingPage = () => {
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-sm border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm">
+          <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm">
             <table className="w-full text-left text-xs md:text-sm">
               <thead className="bg-gray-100 dark:bg-gray-900/50 text-black dark:text-white uppercase font-bold text-[11px] tracking-wider border-b border-gray-200 dark:border-gray-700">
                 <tr>
@@ -279,11 +279,11 @@ const InfrastructureNetworkingPage = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 20 }}
-              className="bg-white dark:bg-gray-dark w-full max-w-xl rounded-sm border-t-4 border-primary shadow-2xl overflow-hidden"
+              className="bg-white dark:bg-gray-dark w-full max-w-xl rounded-xl border-t-4 border-primary shadow-2xl overflow-hidden"
             >
               <div className="p-6 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-[2px] text-primary">
+                  <span className="text-[11px] font-bold uppercase tracking-[2px] text-primary">
                     {capabilities[selectedDomain].tag}
                   </span>
                   <h3 className="text-base font-bold text-black dark:text-white uppercase tracking-tight">
@@ -326,7 +326,7 @@ const InfrastructureNetworkingPage = () => {
               <div className="p-4 border-t border-gray-100 dark:border-gray-800 flex justify-end bg-gray-50/50 dark:bg-gray-800/20">
                 <button
                   onClick={() => setSelectedDomain(null)}
-                  className="px-6 py-2.5 bg-primary text-white text-[11px] font-bold uppercase tracking-wider rounded-sm hover:bg-primary/90 transition-all"
+                  className="px-6 py-2.5 bg-primary text-white text-[11px] font-bold uppercase tracking-wider rounded-xl hover:bg-primary/90 transition-all"
                 >
                   Close
                 </button>

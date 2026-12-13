@@ -8,9 +8,9 @@ const FrameworkCard = ({ title, desc, step }: { title: string; desc: string; ste
     whileInView={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.4 }}
     viewport={{ once: true }}
-    className="group relative rounded-sm border border-gray-100 bg-white p-5 transition-all hover:border-primary/20 dark:border-gray-800 dark:bg-gray-dark shadow-sm"
+    className="group relative rounded-xl border border-gray-100 bg-white p-5 transition-all hover:border-primary/20 dark:border-gray-800 dark:bg-gray-dark shadow-sm"
   >
-    <span className="mb-2 block text-[10px] font-bold uppercase tracking-[2px] text-primary opacity-70">
+    <span className="mb-2 block text-[11px] font-bold uppercase tracking-[2px] text-primary opacity-70">
       Phase {step}
     </span>
     <h3 className="mb-2 text-[14px] font-bold uppercase tracking-tight text-black dark:text-white">

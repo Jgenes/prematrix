@@ -163,14 +163,14 @@ const MiningTechnologyPage = () => {
       />
 
       {/* === Executive Hero Banner === */}
-      <section className="py-16 md:py-20 border-b border-gray-100 dark:border-gray-800">
+      <section className="redesign-section service-section py-16 md:py-20 border-b border-gray-100 dark:border-gray-800">
         <div className="container max-w-[1150px]">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
               <span className="inline-block rounded bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-primary mb-4">
                 Lead Sector Expertise
               </span>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-black dark:text-white leading-tight mb-6">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-black dark:text-white leading-tight mb-6">
                 Engineering Safety, Infrastructure & Security for High-Value Mining
               </h1>
               <p className="text-sm md:text-base leading-relaxed text-body-color dark:text-gray-300 mb-6">
@@ -179,13 +179,13 @@ const MiningTechnologyPage = () => {
               <div className="flex flex-wrap gap-4 pt-2">
                 <Link
                   href="/contact"
-                  className="rounded-sm bg-primary px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-md hover:bg-primary/90 transition-all"
+                  className="rounded-xl bg-primary px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-md hover:bg-primary/90 transition-all"
                 >
                   Request Mining Consultation
                 </Link>
                 <a
                   href="#underground-system"
-                  className="rounded-sm border border-gray-300 dark:border-gray-700 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-black dark:text-white hover:border-primary transition-all"
+                  className="rounded-xl border border-gray-300 dark:border-gray-700 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-black dark:text-white hover:border-primary transition-all"
                 >
                   Explore Drone System
                 </a>
@@ -193,7 +193,7 @@ const MiningTechnologyPage = () => {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="bg-gray-50 dark:bg-gray-800/60 p-8 rounded-sm border border-gray-200 dark:border-gray-700 shadow-lg">
+              <div className="bg-gray-50 dark:bg-gray-800/60 p-8 rounded-xl border border-gray-200 dark:border-gray-700 shadow-lg">
                 <h3 className="text-base font-bold uppercase tracking-wider text-black dark:text-white mb-6 border-b border-gray-200 dark:border-gray-700 pb-3">
                   Mining Offer at a Glance
                 </h3>
@@ -226,7 +226,7 @@ const MiningTechnologyPage = () => {
       </section>
 
       {/* === The 6 Mining Capability Pillars === */}
-      <section className="py-20 bg-gray-50/50 dark:bg-gray-900/20">
+      <section className="redesign-section service-section py-20 bg-gray-50/50 dark:bg-gray-900/20">
         <div className="container max-w-[1150px]">
           <div className="text-center max-w-[720px] mx-auto mb-16">
             <h2 className="text-xs font-bold uppercase tracking-[4px] text-primary mb-3">Capabilities</h2>
@@ -245,14 +245,14 @@ const MiningTechnologyPage = () => {
                   variants={fadeUp}
                   initial="hidden"
                   whileInView="visible"
-                  className="bg-white dark:bg-gray-800 p-8 rounded-sm border border-gray-100 dark:border-gray-700 shadow-sm hover:border-primary transition-all group flex flex-col justify-between"
+                  className="bg-white dark:bg-gray-800 p-8 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm hover:border-primary transition-all group flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
                       <div className="h-12 w-12 rounded bg-primary/10 text-primary flex items-center justify-center">
                         <Icon size={24} />
                       </div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/5 px-2.5 py-1 rounded">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-primary bg-primary/5 px-2.5 py-1 rounded">
                         {pillar.tag}
                       </span>
                     </div>
@@ -279,7 +279,7 @@ const MiningTechnologyPage = () => {
       </section>
 
       {/* === Spotlight: Smart Mine Pre-Entry Safety & Inspection System === */}
-      <section id="underground-system" className="py-20 border-t border-gray-100 dark:border-gray-800">
+      <section id="underground-system" className="redesign-section service-section py-20 border-t border-gray-100 dark:border-gray-800">
         <div className="container max-w-[1150px]">
           <div className="mb-14 border-l-4 border-primary pl-5">
             <span className="text-xs font-bold uppercase tracking-[4px] text-primary block mb-2">Safety Innovation</span>
@@ -304,7 +304,7 @@ const MiningTechnologyPage = () => {
                 { step: "04", title: "Generate Report", desc: "Immediate data feed to shift boss, safety officers, and engineering." },
                 { step: "05", title: "Safe Entry Decision", desc: "Informed clearance or targeted scaling/support instructions issued." },
               ].map((item, sIdx) => (
-                <div key={sIdx} className="bg-gray-50 dark:bg-gray-800/40 p-5 rounded-sm border border-gray-200 dark:border-gray-700 relative">
+                <div key={sIdx} className="bg-gray-50 dark:bg-gray-800/40 p-5 rounded-xl border border-gray-200 dark:border-gray-700 relative">
                   <span className="text-2xl font-black text-primary/30 block mb-2">{item.step}</span>
                   <h4 className="text-xs font-bold uppercase tracking-wide text-black dark:text-white mb-2">{item.title}</h4>
                   <p className="text-[11px] leading-relaxed text-body-color dark:text-gray-400">{item.desc}</p>
@@ -321,7 +321,7 @@ const MiningTechnologyPage = () => {
             {hazards.map((hazard, hIdx) => (
               <div
                 key={hIdx}
-                className="p-6 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-sm shadow-sm hover:border-primary transition-colors"
+                className="p-6 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-xl shadow-sm hover:border-primary transition-colors"
               >
                 <div className="flex items-center gap-3 mb-3">
                   <FiAlertTriangle className="text-primary flex-shrink-0" size={18} />
@@ -340,19 +340,19 @@ const MiningTechnologyPage = () => {
           {/* Three Core Benefits */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 pt-8 border-t border-gray-100 dark:border-gray-800">
             <div className="p-6 bg-primary/5 rounded border border-primary/20">
-              <h4 className="text-sm font-bold uppercase tracking-wider text-black dark:text-white mb-2">Safety First</h4>
+              <h4 className="text-base font-bold tracking-tight text-black dark:text-white mb-2">Safety First</h4>
               <p className="text-xs leading-relaxed text-body-color dark:text-gray-300">
                 Remote inspection keeps personnel completely out of unsupported and hazardous stopes until conditions are quantitatively assessed.
               </p>
             </div>
             <div className="p-6 bg-primary/5 rounded border border-primary/20">
-              <h4 className="text-sm font-bold uppercase tracking-wider text-black dark:text-white mb-2">Faster, Better Decisions</h4>
+              <h4 className="text-base font-bold tracking-tight text-black dark:text-white mb-2">Faster, Better Decisions</h4>
               <p className="text-xs leading-relaxed text-body-color dark:text-gray-300">
                 Visual and volumetric evidence gives mine managers and geotechnical engineers the data needed for quick, safe re-entry approvals.
               </p>
             </div>
             <div className="p-6 bg-primary/5 rounded border border-primary/20">
-              <h4 className="text-sm font-bold uppercase tracking-wider text-black dark:text-white mb-2">Traceable Records</h4>
+              <h4 className="text-base font-bold tracking-tight text-black dark:text-white mb-2">Traceable Records</h4>
               <p className="text-xs leading-relaxed text-body-color dark:text-gray-300">
                 Complete digital audit trail of flight logs, thermal imagery, and clearance reports aligned with mining safety regulations.
               </p>
@@ -362,7 +362,7 @@ const MiningTechnologyPage = () => {
       </section>
 
       {/* === Mine Lifecycle Support Table === */}
-      <section className="py-20 bg-gray-50/50 dark:bg-gray-900/20 border-t border-gray-100 dark:border-gray-800">
+      <section className="redesign-section service-section py-20 bg-gray-50/50 dark:bg-gray-900/20 border-t border-gray-100 dark:border-gray-800">
         <div className="container max-w-[1150px]">
           <div className="text-center max-w-[700px] mx-auto mb-14">
             <h2 className="text-xs font-bold uppercase tracking-[4px] text-primary mb-3">Lifecycle Architecture</h2>
@@ -372,7 +372,7 @@ const MiningTechnologyPage = () => {
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-sm border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm">
+          <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm">
             <table className="w-full text-left text-xs md:text-sm">
               <thead className="bg-gray-100 dark:bg-gray-900/50 text-black dark:text-white uppercase font-bold text-[11px] tracking-wider border-b border-gray-200 dark:border-gray-700">
                 <tr>
@@ -398,7 +398,7 @@ const MiningTechnologyPage = () => {
       </section>
 
       {/* === Tanzanian Manpower & Vendor Prequalification === */}
-      <section className="py-20 border-t border-gray-100 dark:border-gray-800">
+      <section className="redesign-section service-section py-20 border-t border-gray-100 dark:border-gray-800">
         <div className="container max-w-[1150px]">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -425,7 +425,7 @@ const MiningTechnologyPage = () => {
               </div>
             </div>
 
-            <div className="bg-white dark:bg-gray-800 p-8 rounded-sm border border-gray-200 dark:border-gray-700 shadow-xl">
+            <div className="bg-white dark:bg-gray-800 p-8 rounded-xl border border-gray-200 dark:border-gray-700 shadow-xl">
               <h4 className="text-base font-bold uppercase tracking-wider text-black dark:text-white mb-4">
                 Contractor & Vendor Prequalification
               </h4>
@@ -459,7 +459,7 @@ const MiningTechnologyPage = () => {
               <div className="space-y-3">
                 <Link
                   href="/contact"
-                  className="block text-center w-full rounded-sm bg-primary py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-primary/90 transition-all shadow-md"
+                  className="block text-center w-full rounded-xl bg-primary py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-primary/90 transition-all shadow-md"
                 >
                   Request Vendor Registration Pack
                 </Link>

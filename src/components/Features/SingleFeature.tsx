@@ -19,7 +19,7 @@ const SingleFeature = ({ feature }: { feature: Feature }) => {
       <div>
         <div className="flex items-center justify-between mb-4">
           {/* Icon box */}
-          <div className="flex h-11 w-11 items-center justify-center rounded-sm bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-white">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-white">
             {icon}
           </div>
           {letter && (
@@ -30,12 +30,12 @@ const SingleFeature = ({ feature }: { feature: Feature }) => {
         </div>
 
         {/* Title */}
-        <h3 className="mb-2 text-sm font-bold uppercase tracking-wider text-black dark:text-white group-hover:text-primary transition-colors">
+        <h3 className="mb-2 text-lg font-bold tracking-tight text-black dark:text-white group-hover:text-primary transition-colors">
           {title}
         </h3>
 
         {/* Paragraph */}
-        <p className="text-[12.5px] leading-relaxed text-body-color dark:text-body-color-dark opacity-85">
+        <p className="text-sm leading-relaxed text-body-color dark:text-body-color-dark opacity-85">
           {paragraph}
         </p>
       </div>
