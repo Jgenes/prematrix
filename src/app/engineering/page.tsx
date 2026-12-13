@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import ContentSections from "@/components/InnerPage/ContentSections";
 import Breadcrumb from "@/components/Common/Breadcrumb";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -192,44 +193,7 @@ const InfrastructureNetworkingPage = () => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {capabilities.map((cat, idx) => {
-              const Icon = cat.icon;
-              return (
-                <motion.div
-                  key={idx}
-                  variants={fadeUp}
-                  initial="hidden"
-                  whileInView="visible"
-                  onClick={() => setSelectedDomain(idx)}
-                  className="cursor-pointer bg-white dark:bg-gray-800 p-7 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm hover:border-primary transition-all group flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="h-10 w-10 rounded bg-primary/10 text-primary flex items-center justify-center">
-                        <Icon size={20} />
-                      </div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-primary bg-primary/5 px-2.5 py-1 rounded">
-                        {cat.tag}
-                      </span>
-                    </div>
-                    <h3 className="text-sm font-bold text-black dark:text-white mb-3 group-hover:text-primary transition-colors">
-                      {cat.title}
-                    </h3>
-                    <p className="text-xs text-body-color dark:text-gray-400 leading-relaxed mb-4">
-                      {cat.content.problem}
-                    </p>
-                  </div>
-                  <div className="border-t border-gray-100 dark:border-gray-700 pt-3">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-primary flex items-center gap-1">
-                      <span>View Specifications</span>
-                      <FiArrowRight size={12} />
-                    </span>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
+          <ContentSections label="Capabilities" items={capabilities.map((cat) => ({ title: cat.title, tag: cat.tag, icon: cat.icon, intro: cat.content.solution, sections: [{ label: "The challenge", text: cat.content.problem }, { label: "Our approach", text: cat.content.solution }, { label: "Deliverables", points: cat.content.deliverables }] }))} />
         </div>
       </section>
 

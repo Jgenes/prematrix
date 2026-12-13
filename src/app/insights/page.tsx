@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import ContentSections from "@/components/InnerPage/ContentSections";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -162,26 +163,7 @@ const ResearchInsightsPage = () => {
             <p className="text-[11px] font-bold uppercase text-body-color tracking-widest italic">Research Repository</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1">
-            {categories.map((cat, idx) => (
-              <motion.div
-                key={idx}
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                onClick={() => setSelectedCategory(idx)}
-                className="cursor-pointer bg-white dark:bg-gray-800 p-10 border border-gray-100 dark:border-gray-800 hover:z-10 hover:border-primary transition-all group relative overflow-hidden"
-              >
-                <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-100 transition-opacity">
-                   <FiArrowRight className="text-primary" />
-                </div>
-                <p className="text-[11px] font-bold text-primary uppercase tracking-[2px] mb-4">{cat.tag}</p>
-                <h4 className="text-[15px] font-bold text-black dark:text-white mb-4 leading-tight group-hover:text-primary transition-colors uppercase tracking-tight">{cat.title}</h4>
-                <p className="text-[13px] leading-relaxed opacity-70 mb-6 line-clamp-2">{cat.description}</p>
-                <div className="w-8 h-[2px] bg-gray-200 group-hover:w-full group-hover:bg-primary transition-all duration-500"></div>
-              </motion.div>
-            ))}
-          </div>
+          <ContentSections label="Research categories" items={categories.map((cat) => ({ title: cat.title, tag: cat.tag, icon: cat.icon, intro: cat.description, sections: cat.details.sections }))} />
         </div>
       </section>
 

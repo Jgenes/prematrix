@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import NewsLatterBox from "./NewsLatterBox";
+import Link from "next/link";
 import { FiMail, FiMapPin, FiClock, FiPhone, FiFileText, FiShield, FiCpu, FiCheckCircle, FiLoader } from "react-icons/fi";
 
 const Contact = () => {
@@ -96,14 +96,14 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="font-sans antialiased overflow-hidden py-16 md:py-20 lg:py-24 bg-gray-50/50 dark:bg-gray-900/50">
+    <section id="contact" className="contact-restructure font-sans antialiased overflow-hidden py-16 md:py-20 lg:py-24 bg-gray-50/50 dark:bg-gray-900/50">
       <div className="container max-w-[1200px]">
 
         <div className="-mx-4 flex flex-wrap">
           {/* === Contact Form Section === */}
           <div className="w-full px-4 lg:w-7/12 xl:w-7/12">
             <div
-              className="mb-12 rounded-xl bg-white px-8 py-11 shadow-three dark:bg-gray-dark sm:p-[50px] lg:mb-5 lg:px-8 xl:p-[50px] border border-gray-100 dark:border-gray-800"
+              className="contact-restructure-form mb-12 rounded-xl bg-white px-8 py-11 shadow-three dark:bg-gray-dark sm:p-[50px] lg:mb-5 lg:px-8 xl:p-[50px] border border-gray-100 dark:border-gray-800"
             >
               <h2 className="mb-2 text-xl md:text-2xl font-bold text-black dark:text-white uppercase tracking-tight">
                 Institutional Support & Tendering
@@ -233,7 +233,7 @@ const Contact = () => {
           <div className="w-full px-4 lg:w-5/12 xl:w-5/12">
             <div className="space-y-6">
               {/* Information Card */}
-              <div className="rounded-xl bg-white p-8 shadow-three dark:bg-gray-dark border border-gray-100 dark:border-gray-800">
+              <div className="contact-restructure-details rounded-xl bg-white p-8 shadow-three dark:bg-gray-dark border border-gray-100 dark:border-gray-800">
                 <h3 className="mb-6 text-sm font-bold text-black dark:text-white uppercase tracking-widest border-b border-gray-100 dark:border-gray-800 pb-4">
                   Corporate Contacts & Location
                 </h3>
@@ -308,13 +308,12 @@ const Contact = () => {
                 </div>
               </div>
 
-              {/* Newsletter Box */}
-              <NewsLatterBox />
+              <div className="contact-restructure-insights"><span>RESEARCH & INSIGHTS</span><h3>Explore our knowledge hub.</h3><p>Discover technical articles, research topics and resources on cybersecurity, data protection and digital governance.</p><Link href="/insights">Explore insights <span aria-hidden="true">↗</span></Link></div>
             </div>
           </div>
         </div>
         {/* Ways to Begin Banner */}
-        <div className="mt-20 mb-4">
+        <div className="contact-restructure-ways mt-20 mb-4">
           <div className="text-center max-w-[680px] mx-auto mb-10">
             <h2 className="text-xs font-bold uppercase tracking-[4px] text-primary mb-3">Engage With Us</h2>
             <h3 className="text-2xl md:text-3xl font-bold text-black dark:text-white">Start With a Focused Consultation</h3>
@@ -323,7 +322,7 @@ const Contact = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="contact-restructure-ways-grid">
             {waysToBegin.map((item, idx) => {
               const Icon = item.icon;
               return (
