@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 export default function CardCarousel({ children, label }: { children: ReactNode; label: string }) {
   const viewport = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
-  const [interactionPaused, setInteractionPaused] = useState(false);
+  const [focusPaused, setFocusPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(true);
 
   useEffect(() => {
@@ -30,14 +30,13 @@ export default function CardCarousel({ children, label }: { children: ReactNode;
   }, [reducedMotion]);
 
   useEffect(() => {
-    if (paused || interactionPaused || reducedMotion) return;
+    if (paused || focusPaused || reducedMotion) return;
     const timer = window.setInterval(() => move(1), 5000);
     return () => window.clearInterval(timer);
-  }, [move, paused, interactionPaused, reducedMotion]);
+  }, [move, paused, focusPaused, reducedMotion]);
 
   return <div className="card-carousel" role="region" aria-roledescription="carousel" aria-label={label}
-    onMouseEnter={() => setInteractionPaused(true)} onMouseLeave={() => setInteractionPaused(false)}
-    onFocusCapture={() => setInteractionPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setInteractionPaused(false); }}>
+    onFocusCapture={() => setFocusPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocusPaused(false); }}>
     <div className="card-carousel-track" ref={viewport} tabIndex={0} aria-label={`${label} cards`}>
       {children}
     </div>
