@@ -78,12 +78,6 @@ const menuData: Menu[] = [
     newTab: false,
     submenu: [
       {
-        id: 51,
-        title: "Corporate Profile & Standing",
-        path: "/about#corporate-standing",
-        newTab: false,
-      },
-      {
         id: 52,
         title: "Training Academy",
         path: "/training",
