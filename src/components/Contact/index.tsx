@@ -99,44 +99,6 @@ const Contact = () => {
     <section id="contact" className="font-sans antialiased overflow-hidden py-16 md:py-20 lg:py-24 bg-gray-50/50 dark:bg-gray-900/50">
       <div className="container max-w-[1200px]">
 
-        {/* Ways to Begin Banner */}
-        <div className="mb-16">
-          <div className="text-center max-w-[680px] mx-auto mb-10">
-            <h2 className="text-xs font-bold uppercase tracking-[4px] text-primary mb-3">Engage With Us</h2>
-            <h3 className="text-2xl md:text-3xl font-bold text-black dark:text-white">Start With a Focused Consultation</h3>
-            <p className="mt-3 text-sm text-body-color dark:text-gray-400">
-              We offer an initial consultation and readiness discussion that leaves you with a clear view of your priorities, risks, and a tailored roadmap.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {waysToBegin.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={idx}
-                  className="bg-white dark:bg-gray-dark border border-gray-100 dark:border-gray-800 p-6 rounded-xl shadow-sm hover:border-primary transition-all group"
-                >
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="h-10 w-10 flex items-center justify-center rounded bg-primary/10 text-primary">
-                      <Icon size={20} />
-                    </div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-primary bg-primary/5 px-2 py-0.5 rounded">
-                      {item.tag}
-                    </span>
-                  </div>
-                  <h4 className="text-[14px] font-bold text-black dark:text-white mb-2 group-hover:text-primary transition-colors">
-                    {item.title}
-                  </h4>
-                  <p className="text-[13px] leading-relaxed text-body-color dark:text-gray-400">
-                    {item.desc}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
         <div className="-mx-4 flex flex-wrap">
           {/* === Contact Form Section === */}
           <div className="w-full px-4 lg:w-7/12 xl:w-7/12">
@@ -151,13 +113,13 @@ const Contact = () => {
               </p>
 
               {status.type === "success" && (
-                <div className="mb-6 p-4 rounded-xl bg-green-500/10 border border-green-500/30 text-green-700 dark:text-green-400 text-xs md:text-sm">
+                <div role="status" className="mb-6 p-4 rounded-xl bg-green-500/10 border border-green-500/30 text-green-700 dark:text-green-400 text-xs md:text-sm">
                   {status.message}
                 </div>
               )}
 
               {status.type === "error" && (
-                <div className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-xs md:text-sm">
+                <div role="alert" className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-xs md:text-sm">
                   {status.message}
                 </div>
               )}
@@ -166,11 +128,12 @@ const Contact = () => {
                 <div className="-mx-4 flex flex-wrap">
                   <div className="w-full px-4 md:w-1/2">
                     <div className="mb-6">
-                      <label className="mb-2 block text-[11px] uppercase tracking-widest font-bold text-dark dark:text-white">
+                      <label htmlFor="contact-name" className="mb-2 block text-[11px] uppercase tracking-widest font-bold text-dark dark:text-white">
                         Full Name / Contact Person *
                       </label>
                       <input
                         type="text"
+                        id="contact-name"
                         name="name"
                         required
                         value={formData.name}
@@ -183,11 +146,12 @@ const Contact = () => {
 
                   <div className="w-full px-4 md:w-1/2">
                     <div className="mb-6">
-                      <label className="mb-2 block text-[11px] uppercase tracking-widest font-bold text-dark dark:text-white">
+                      <label htmlFor="contact-organization" className="mb-2 block text-[11px] uppercase tracking-widest font-bold text-dark dark:text-white">
                         Organization / Ministry / Mining Co.
                       </label>
                       <input
                         type="text"
+                        id="contact-organization"
                         name="organization"
                         value={formData.organization}
                         onChange={handleChange}
@@ -199,11 +163,12 @@ const Contact = () => {
 
                   <div className="w-full px-4 md:w-1/2">
                     <div className="mb-6">
-                      <label className="mb-2 block text-[11px] uppercase tracking-widest font-bold text-dark dark:text-white">
+                      <label htmlFor="contact-email" className="mb-2 block text-[11px] uppercase tracking-widest font-bold text-dark dark:text-white">
                         Official Email Address *
                       </label>
                       <input
                         type="email"
+                        id="contact-email"
                         name="email"
                         required
                         value={formData.email}
@@ -216,11 +181,12 @@ const Contact = () => {
 
                   <div className="w-full px-4 md:w-1/2">
                     <div className="mb-6">
-                      <label className="mb-2 block text-[11px] uppercase tracking-widest font-bold text-dark dark:text-white">
+                      <label htmlFor="contact-phone" className="mb-2 block text-[11px] uppercase tracking-widest font-bold text-dark dark:text-white">
                         Phone Number
                       </label>
                       <input
                         type="text"
+                        id="contact-phone"
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
@@ -232,10 +198,11 @@ const Contact = () => {
 
                   <div className="w-full px-4">
                     <div className="mb-6">
-                      <label className="mb-2 block text-[11px] uppercase tracking-widest font-bold text-dark dark:text-white">
+                      <label htmlFor="contact-message" className="mb-2 block text-[11px] uppercase tracking-widest font-bold text-dark dark:text-white">
                         Engagement Scope / Requirement *
                       </label>
                       <textarea
+                        id="contact-message"
                         name="message"
                         rows={4}
                         required
@@ -346,6 +313,44 @@ const Contact = () => {
             </div>
           </div>
         </div>
+        {/* Ways to Begin Banner */}
+        <div className="mt-20 mb-4">
+          <div className="text-center max-w-[680px] mx-auto mb-10">
+            <h2 className="text-xs font-bold uppercase tracking-[4px] text-primary mb-3">Engage With Us</h2>
+            <h3 className="text-2xl md:text-3xl font-bold text-black dark:text-white">Start With a Focused Consultation</h3>
+            <p className="mt-3 text-sm text-body-color dark:text-gray-400">
+              We offer an initial consultation and readiness discussion that leaves you with a clear view of your priorities, risks, and a tailored roadmap.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {waysToBegin.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={idx}
+                  className="bg-white dark:bg-gray-dark border border-gray-100 dark:border-gray-800 p-6 rounded-xl shadow-sm hover:border-primary transition-all group"
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="h-10 w-10 flex items-center justify-center rounded bg-primary/10 text-primary">
+                      <Icon size={20} />
+                    </div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-primary bg-primary/5 px-2 py-0.5 rounded">
+                      {item.tag}
+                    </span>
+                  </div>
+                  <h4 className="text-[14px] font-bold text-black dark:text-white mb-2 group-hover:text-primary transition-colors">
+                    {item.title}
+                  </h4>
+                  <p className="text-[13px] leading-relaxed text-body-color dark:text-gray-400">
+                    {item.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
       </div>
     </section>
   );
