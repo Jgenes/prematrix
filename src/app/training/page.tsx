@@ -1,258 +1,30 @@
-"use client";
-
-import React, { useState } from "react";
-import ContentSections from "@/components/InnerPage/ContentSections";
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  FiLayers,
-  FiShield,
-  FiDatabase,
-  FiBookOpen,
-  FiUserCheck,
-  FiCheckCircle,
-  FiX,
-  FiActivity,
-  FiArrowRight,
-  FiExternalLink,
-} from "react-icons/fi";
+import { FiArrowDown, FiArrowRight, FiBookOpen, FiCloud, FiCode, FiCreditCard, FiDatabase, FiExternalLink, FiGlobe, FiLayers, FiShield, FiWifi } from "react-icons/fi";
+import "./training.css";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
-};
-
-const TrainingAcademyPage = () => {
-  const [selectedCategory, setSelectedCategory] = useState<null | number>(null);
-
-  // Data definitions remain same as your original code
-  const categories = [
-    {
-      title: "Professional Certifications",
-      icon: FiLayers,
-      tag: "Technical Competence",
-      description: "Structured certification programs combining theory, hands-on labs, and regulatory interpretation.",
-      details: {
-        sections: [
-          { label: "Data Protection", points: ["Regulatory frameworks", "Data governance structures", "DPIA & ROPA", "Incident reporting"] },
-          { label: "Cybersecurity", points: ["Threat landscape analysis", "Network defense", "Endpoint protection", "Attack simulations"] },
-          { label: "Fintech Systems", points: ["Payment gateway architecture", "API security", "AML/CFT compliance", "Secure deployment"] }
-        ]
-      }
-    },
-    {
-      title: "Corporate Training",
-      icon: FiShield,
-      tag: "Institutional Growth",
-      description: "Tailored enterprise programs aligning staff and executives with digital governance requirements.",
-      details: {
-        sections: [
-          { label: "On-Site Training", points: ["Risk exposure assessment", "Compliance posture", "Technical hands-on systems"] },
-          { label: "Executive Workshops", points: ["Strategic cybersecurity", "Liability management", "ICT investment oversight"] }
-        ]
-      }
-    },
-    {
-      title: "Digital Learning Platform",
-      icon: FiDatabase,
-      tag: "TrainingHub Ecosystem",
-      description: "Secure LMS designed for compliance, security, and scalable institutional learning.",
-      details: {
-        sections: [
-          { label: "Platform Features", points: ["Role-based user access", "Interactive modules", "Progress tracking analytics", "Cohort management"] },
-          { label: "Access Portal", points: ["Official Link: https://trainighubtz.co.tz"] }
-        ]
-      }
-    },
-    {
-      title: "Online Examination System",
-      icon: FiBookOpen,
-      tag: "Assessment Integrity",
-      description: "Secure and automated assessment infrastructure ensuring examination integrity.",
-      details: {
-        sections: [
-          { label: "Security Features", points: ["Timed assessments", "Question randomization", "Secure browser enforcement"] },
-          { label: "Automated Logic", points: ["Automated grading", "Anti-cheating mechanisms", "Result analytics"] }
-        ]
-      }
-    },
-    {
-      title: "Certification & Governance",
-      icon: FiUserCheck,
-      tag: "Audit Traceability",
-      description: "Ensuring authenticity and audit traceability of professional credentials.",
-      details: {
-        sections: [
-          { label: "Verification", points: ["Digitally signed certificates", "QR verification system", "Unique ID registry"] },
-          { label: "Advanced Validation", points: ["Blockchain-ready models", "Audit traceability", "Authenticity assurance"] }
-        ]
-      }
-    },
-    {
-      title: "Institutional Impact",
-      icon: FiCheckCircle,
-      tag: "Strategic Alignment",
-      description: "Strengthening resilience combining technical education and compliance literacy.",
-      details: {
-        sections: [
-          { label: "Target Sectors", points: ["Financial institutions", "Government agencies", "Fintech startups", "Corporate enterprises"] },
-          { label: "Core Objective", points: ["Capability strengthening", "Regulatory alignment", "Digital transformation support"] }
-        ]
-      }
-    }
-  ];
-
-  return (
-    <div className="bg-white dark:bg-gray-dark font-sans antialiased text-gray-700 dark:text-gray-300">
-      <section className="redesign-section company-section hub-hero relative overflow-hidden border-b border-gray-100 pb-16 pt-36 dark:border-gray-800 md:pb-24 md:pt-44">
-        <div className="container max-w-[1150px]">
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-7">
-              <div className="mb-5 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[3px] text-primary">
-                <span className="h-px w-8 bg-primary" />
-                PrimeMatrix Training Academy
-              </div>
-              <h1 className="mb-6 max-w-[680px] text-3xl font-bold leading-tight text-black dark:text-white sm:text-4xl md:text-5xl">
-                Build the capability to operate securely.
-              </h1>
-              <p className="mb-8 max-w-[620px] text-sm leading-relaxed text-body-color dark:text-gray-300 md:text-base">
-                Capacity-building programs that connect technical competence, regulatory awareness, and digital operational readiness for modern institutions.
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <a
-                  href="#programs"
-                  className="rounded-xl bg-primary px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-md transition-all hover:bg-primary/90"
-                >
-                  Explore Programs
-                </a>
-                <Link
-                  href="/contact"
-                  className="rounded-xl border border-gray-300 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-black transition-all hover:border-primary dark:border-gray-700 dark:text-white"
-                >
-                  Discuss Training
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="border border-gray-200 bg-gray-50 p-7 shadow-lg dark:border-gray-700 dark:bg-gray-800/60 md:p-8">
-                <div className="mb-6 flex items-start justify-between gap-4 border-b border-gray-200 pb-4 dark:border-gray-700">
-                  <div>
-                    <p className="mb-2 text-[11px] font-bold uppercase tracking-[3px] text-primary">Academy Framework</p>
-                    <h2 className="text-lg font-bold uppercase tracking-tight text-black dark:text-white">Learning that holds up</h2>
-                  </div>
-                  <FiBookOpen className="mt-1 shrink-0 text-2xl text-primary" />
-                </div>
-                <div className="grid grid-cols-2 gap-x-6 gap-y-5 text-xs">
-                  <div>
-                    <p className="mb-1 text-2xl font-bold text-primary">06</p>
-                    <p className="font-bold uppercase tracking-wider text-body-color">Learning tracks</p>
-                  </div>
-                  <div>
-                    <p className="mb-1 text-2xl font-bold text-black dark:text-white">360°</p>
-                    <p className="font-bold uppercase tracking-wider text-body-color">Capability focus</p>
-                  </div>
-                  <div className="col-span-2 border-t border-gray-200 pt-5 text-body-color dark:border-gray-700">
-                    <span className="font-bold uppercase tracking-wider text-primary">Designed for</span>
-                    <p className="mt-2 leading-relaxed">Technical teams, executives, and institutions responsible for secure digital operations.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* === Section: Academy Sections Grid === */}
-      <section id="programs" className="redesign-section company-section py-20 bg-gray-50/50 dark:bg-gray-900/10 border-y border-gray-100 dark:border-gray-800">
-        <div className="container max-w-[1150px]">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
-            <div className="max-w-xl">
-              <h2 className="text-xs font-bold uppercase tracking-[4px] text-primary mb-2">Education Framework</h2>
-              <h3 className="text-xl md:text-2xl font-bold text-black dark:text-white uppercase tracking-tight">Professional Pedagogy</h3>
-            </div>
-            <div className="hidden md:block h-[1px] flex-grow bg-gray-200 dark:bg-gray-800 mx-8 mb-3"></div>
-            <p className="text-[11px] font-bold uppercase text-body-color tracking-widest italic">Curriculum Mastery</p>
-          </div>
-
-          <ContentSections label="Training programmes" items={categories.map((cat) => ({ title: cat.title, tag: cat.tag, icon: cat.icon, intro: cat.description, sections: cat.details.sections }))} />
-        </div>
-      </section>
-
-      {/* === Technical Blueprint Modal === */}
-      <AnimatePresence>
-        {selectedCategory !== null && (
-          <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 20 }}
-              className="bg-white dark:bg-gray-dark w-full max-w-3xl rounded-xl border-t-4 border-primary shadow-2xl"
-            >
-              <div className="p-8 border-b border-gray-100 dark:border-gray-800 flex justify-between items-start">
-                <div>
-                  <div className="flex items-center gap-2 mb-2 text-primary">
-                    {React.createElement(categories[selectedCategory].icon, { className: "text-xl" })}
-                    <span className="text-[11px] font-bold uppercase tracking-[3px]">{categories[selectedCategory].tag}</span>
-                  </div>
-                  <h3 className="text-xl font-bold text-black dark:text-white uppercase tracking-tight">{categories[selectedCategory].title}</h3>
-                </div>
-                <button onClick={() => setSelectedCategory(null)} className="text-body-color hover:text-primary transition-colors">
-                  <FiX size={24} />
-                </button>
-              </div>
-
-              <div className="p-8 max-h-[60vh] overflow-y-auto">
-                <p className="text-[14px] leading-relaxed text-body-color italic mb-10 border-l-2 border-primary/20 pl-6">
-                  {categories[selectedCategory].description}
-                </p>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
-                  {categories[selectedCategory].details.sections.map((sec, i) => (
-                    <div key={i} className="space-y-4">
-                      <h4 className="text-[11px] font-bold uppercase text-primary tracking-[2px] border-b border-gray-100 dark:border-gray-800 pb-2">
-                        {sec.label}
-                      </h4>
-                      <div className="space-y-3">
-                        {sec.points.map((p, pi) => (
-                          <div key={pi} className="flex items-center gap-3 text-[13px] font-medium">
-                            {p.includes("https") ? (
-                                <a 
-                                  href="https://trainighubtz.co.tz" 
-                                  target="_blank" 
-                                  rel="noopener noreferrer"
-                                  className="text-primary font-bold flex items-center gap-2 hover:underline group/link"
-                                >
-                                  LAUNCH TRAININGHUB <FiExternalLink className="group-hover/link:translate-x-1 transition-transform" />
-                                </a>
-                            ) : (
-                                <>
-                                    <FiActivity className="text-primary/40 text-[13px]" />
-                                    <span className="opacity-85">{p}</span>
-                                </>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="p-6 border-t border-gray-100 dark:border-gray-800 flex justify-end bg-gray-50/50 dark:bg-gray-900/30">
-                <button 
-                  onClick={() => setSelectedCategory(null)} 
-                  className="px-8 py-3 bg-primary text-white text-[11px] font-bold uppercase tracking-[2px] shadow-lg hover:shadow-primary/20 transition-all"
-                >
-                  Terminate Review
-                </button>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-};
-
-export default TrainingAcademyPage;
+export const metadata: Metadata = { title: "Technology Training & Capacity Development | PrimeMatrix Tanzania", description: "Explore professional ICT training areas and discuss organizational capacity development with PrimeMatrix." };
+const areas = [
+  {icon:FiShield,title:"Cybersecurity & information security",text:"Build awareness of digital threats and the practices used to protect systems and information.",topics:"Threat awareness · Network defence · Incident response",href:"/cyber"},
+  {icon:FiWifi,title:"Networking & ICT infrastructure",text:"Explore the foundations of enterprise connectivity, infrastructure planning and operations.",topics:"Networks · Infrastructure · Resilience",href:"/engineering"},
+  {icon:FiCode,title:"Software development & systems",text:"Develop understanding of application engineering, secure development and systems integration.",topics:"Web & mobile · APIs · Secure development",href:"/software"},
+  {icon:FiDatabase,title:"Data protection & governance",text:"Understand the organizational and technical aspects of responsible information handling.",topics:"Privacy governance · Data mapping · Risk assessment",href:"/data"},
+  {icon:FiCreditCard,title:"Fintech & digital payments",text:"Explore the technology, interfaces and security considerations behind digital financial services.",topics:"Payment systems · Integration · API security",href:"/fintech"},
+  {icon:FiCloud,title:"Cloud, systems & IT operations",text:"Strengthen knowledge of platform administration, monitoring and operational maintenance.",topics:"Cloud concepts · Administration · Monitoring",href:"/platform"},
+  {icon:FiGlobe,title:"Emerging technology & digital transformation",text:"Consider technology adoption, governance and change in the context of organizational goals.",topics:"Digital transformation · Governance · Adoption",href:"/insights"},
+];
+const delivery = [["01","Discuss the objective","Clarify the audience, existing knowledge and the skills or organizational challenges to address."],["02","Shape the learning","Agree the subject matter and explore delivery formats suited to the team and requirements."],["03","Connect theory to practice","Depending on the agreed programme, sessions may include instructor-led learning, demonstrations, workshops or technical exercises."],["04","Review and improve","Gather feedback and consider next steps for continued development."]];
+const faq = [["What areas of technology does PrimeMatrix cover?","The training areas on this page reflect PrimeMatrix’s technology capabilities, including cybersecurity, infrastructure, software, data protection, fintech and IT operations. Contact the team to confirm currently available programmes."],["Can organizations request customized training?","Organizations can discuss their objectives, audience and skills gaps with the team. The content and delivery approach are subject to agreement."],["Is training available for technical teams?","Technical teams can discuss relevant topics and practical requirements with PrimeMatrix. Availability and format should be confirmed for each request."],["How can an organization request a training programme?","Use the contact form to share your organization’s needs, intended audience and preferred subjects."],["How can I obtain more information about available programmes?","Contact PrimeMatrix for current programme information, schedules and any applicable terms. No prices, certificates or accreditation are assumed on this page."]];
+export default function TrainingPage(){return <main className="pm-training">
+ <section className="tr-hero"><div className="tr-wrap tr-hero-grid"><div><div className="tr-breadcrumb"><Link href="/">Home</Link><span>/</span><span>Training</span></div><span className="tr-kicker">PRIMEMATRIX / CAPACITY DEVELOPMENT</span><h1>Build the skills to move technology <em>forward.</em></h1><p>Practical technology knowledge and professional development for people and institutions navigating an increasingly digital environment.</p><div className="tr-actions"><a className="tr-button" href="#programs">Explore Training Areas <FiArrowDown aria-hidden="true" /></a><Link className="tr-button tr-outline" href="/contact">Request Corporate Training <FiArrowRight aria-hidden="true" /></Link></div></div><div className="tr-hero-photo"><Image src="/images/data/training.jpg" alt="Professionals gathered for a discussion around a conference table" fill priority sizes="(max-width: 850px) 100vw, 50vw"/><div className="tr-photo-label"><FiBookOpen aria-hidden="true"/><div><strong>Knowledge in practice</strong><span>Skills, awareness and institutional readiness</span></div></div></div></div></section>
+ <section className="tr-intro tr-section"><div className="tr-wrap tr-split"><div><span className="tr-kicker">WHY CAPACITY MATTERS</span><h2>Technology is only as effective as the people who use it.</h2></div><div><p>Digital systems change how organizations work, manage risk and serve people. Building technical understanding and security awareness helps teams make informed choices and use technology more effectively.</p><p>PrimeMatrix’s training focus brings together ICT infrastructure, software, data protection and digital operations in the context of professional and institutional development.</p><div className="tr-intro-line"><span>KNOWLEDGE</span><FiArrowRight aria-hidden="true"/><span>PRACTICE</span><FiArrowRight aria-hidden="true"/><span>CAPACITY</span></div></div></div></section>
+ <section className="tr-areas tr-section" id="programs"><div className="tr-wrap"><div className="tr-heading"><div><span className="tr-kicker">EXPLORE THE SUBJECTS</span><h2>Training areas for a connected world.</h2></div><p>These are areas for discussion, not a catalogue of confirmed courses. Contact us for current availability and programme details.</p></div><div className="tr-areas-list">{areas.map(({icon:Icon,title,text,topics,href},i)=><article key={title}><span className="tr-number">{String(i+1).padStart(2,"0")}</span><span className="tr-area-icon"><Icon aria-hidden="true"/></span><div><h3>{title}</h3><p>{text}</p><span className="tr-topics">{topics}</span></div><Link href={href} aria-label={`Explore ${title} related expertise`}>Related expertise <FiArrowRight aria-hidden="true"/></Link></article>)}</div></div></section>
+ <section className="tr-delivery tr-section"><div className="tr-wrap tr-delivery-grid"><div><span className="tr-kicker">A PRACTICAL APPROACH</span><h2>Learning shaped around the people in the room.</h2><p>Training requirements differ. Formats and availability are confirmed when a programme is discussed and agreed.</p><div className="tr-format"><span>Possible formats</span><strong>Instructor-led sessions</strong><strong>Practical demonstrations</strong><strong>Workshops & exercises</strong></div></div><ol>{delivery.map(([n,title,text])=><li key={n}><span>{n}</span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ol></div></section>
+ <section className="tr-audiences tr-section"><div className="tr-wrap"><div className="tr-heading"><div><span className="tr-kicker">WHO IT CAN SUPPORT</span><h2>Designed for different roles and responsibilities.</h2></div><p>Learning objectives can vary across an institution, from leadership awareness to technical practice.</p></div><div className="tr-audience-grid">{[["Organizations & institutions","Align learning with digital initiatives, governance and operational needs."],["ICT & technical teams","Explore infrastructure, systems and security topics relevant to day-to-day work."],["Business professionals","Build awareness of digital risks, data responsibilities and technology adoption."],["Individuals & IT professionals","Discuss opportunities to develop practical knowledge and professional skills."]].map(([title,text],i)=><article key={title}><span>0{i+1}</span><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
+ <section className="tr-outcomes tr-section"><div className="tr-wrap tr-split"><div><span className="tr-kicker">PRACTICAL LEARNING</span><h2>Knowledge that supports better practice.</h2><p>Well-designed training can help people understand technology, recognize risk and apply good practices with greater confidence. Results depend on the programme and how learning is applied.</p></div><ul>{["Stronger technical understanding","Better operational practices","Increased awareness of digital risks","More informed technology adoption","Organizational ICT capacity development"].map((x,i)=><li key={x}><span>0{i+1}</span><strong>{x}</strong><FiArrowRight aria-hidden="true"/></li>)}</ul></div></section>
+ <section className="tr-corporate tr-section"><div className="tr-wrap tr-corporate-inner"><div><span className="tr-kicker">CORPORATE & INSTITUTIONAL TRAINING</span><h2>Start with your team’s real needs.</h2><p>Discuss a tailored approach that considers your organization’s skills gaps, desired programme content, delivery requirements and feedback.</p><Link className="tr-button" href="/contact">Discuss Your Training Needs <FiArrowRight aria-hidden="true"/></Link></div><ol>{["Assess training needs","Identify skills gaps","Develop relevant programme","Agree and deliver training","Evaluate and gather feedback"].map((x,i)=><li key={x}><span>0{i+1}</span>{x}</li>)}</ol></div></section>
+ <section className="tr-portal tr-section"><div className="tr-wrap tr-portal-inner"><div><span className="tr-kicker">DIGITAL LEARNING</span><h2>Explore TrainingHub.</h2><p>The existing TrainingHub portal provides a separate route to digital learning information. Availability and access are managed by the portal.</p></div><a href="https://trainighubtz.co.tz" target="_blank" rel="noopener noreferrer">Visit TrainingHub <FiExternalLink aria-hidden="true"/><span className="tr-sr"> (opens in a new tab)</span></a></div></section>
+ <section className="tr-faq tr-section"><div className="tr-wrap tr-split"><div><span className="tr-kicker">FREQUENTLY ASKED QUESTIONS</span><h2>Plan your next step.</h2><p>For current programme details, tell us what your team or institution is looking for.</p></div><div className="tr-faq-list">{faq.map(([q,a])=><details key={q}><summary><strong>{q}</strong><span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></div></section>
+ <section className="tr-final"><div className="tr-wrap tr-final-inner"><div><span className="tr-kicker">LET’S BUILD CAPACITY</span><h2>Invest in the knowledge behind better technology decisions.</h2><p>Tell us about your professional development or institutional training requirements.</p></div><div className="tr-actions"><Link className="tr-button" href="/contact">Request Training Information <FiArrowRight aria-hidden="true"/></Link><Link className="tr-button tr-outline" href="/contact">Contact PrimeMatrix <FiArrowRight aria-hidden="true"/></Link></div></div></section>
+ </main>}
