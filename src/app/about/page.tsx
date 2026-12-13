@@ -160,7 +160,7 @@ const AboutPage = () => {
       />
 
       {/* === Executive Overview === */}
-      <section className="py-16 md:py-20 border-b border-gray-100 dark:border-gray-800">
+      <section className="redesign-section company-section py-16 md:py-20 border-b border-gray-100 dark:border-gray-800">
         <div className="container max-w-[1150px]">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
@@ -176,30 +176,30 @@ const AboutPage = () => {
               <p className="text-sm leading-relaxed text-body-color dark:text-gray-300 mb-6">
                 Our name reflects our approach: a matrix connects many dimensions in one structure. We connect infrastructure, security, software, compliance, and project governance so technology decisions are made once, coherently, and delivered without the gaps that appear when work is split across many disconnected vendors.
               </p>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 rounded-sm bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700 text-center">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700 text-center">
                 <div>
                   <h3 className="text-xl font-bold text-primary">99.9%</h3>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-body-color dark:text-gray-400">Uptime Reliability</p>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-body-color dark:text-gray-400">Uptime Reliability</p>
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-black dark:text-white">24/7</h3>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-body-color dark:text-gray-400">Active Monitoring</p>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-body-color dark:text-gray-400">Active Monitoring</p>
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-black dark:text-white">15+</h3>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-body-color dark:text-gray-400">Sectors Served</p>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-body-color dark:text-gray-400">Sectors Served</p>
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-primary">ISO</h3>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-body-color dark:text-gray-400">Aligned Operations</p>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-body-color dark:text-gray-400">Aligned Operations</p>
                 </div>
               </div>
             </div>
 
             {/* Managing Director Note Card */}
             <div className="lg:col-span-5">
-              <div className="bg-white dark:bg-gray-800 p-8 rounded-sm border-l-4 border-primary border-y border-r border-gray-200 dark:border-gray-700 shadow-xl">
-                <span className="text-[10px] font-bold uppercase tracking-[3px] text-primary block mb-2">
+              <div className="bg-white dark:bg-gray-800 p-8 rounded-xl border-l-4 border-primary border-y border-r border-gray-200 dark:border-gray-700 shadow-xl">
+                <span className="text-[11px] font-bold uppercase tracking-[3px] text-primary block mb-2">
                   Executive Statement
                 </span>
                 <h3 className="text-lg font-bold text-black dark:text-white mb-4">
@@ -221,10 +221,10 @@ const AboutPage = () => {
       </section>
 
       {/* === Vision, Mission & Core Values === */}
-      <section className="py-20 bg-gray-50/50 dark:bg-gray-900/20">
+      <section className="redesign-section company-section py-20 bg-gray-50/50 dark:bg-gray-900/20">
         <div className="container max-w-[1150px]">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-            <div className="bg-white dark:bg-gray-800 p-8 rounded-sm border-t-4 border-primary border-x border-b border-gray-100 dark:border-gray-700 shadow-sm">
+            <div className="bg-white dark:bg-gray-800 p-8 rounded-xl border-t-4 border-primary border-x border-b border-gray-100 dark:border-gray-700 shadow-sm">
               <span className="text-xs font-bold uppercase tracking-[3px] text-primary block mb-2">Our Vision</span>
               <h3 className="text-xl font-bold text-black dark:text-white mb-4">East Africa&apos;s Most Trusted ICT Partner</h3>
               <p className="text-sm italic leading-relaxed text-body-color dark:text-gray-300">
@@ -232,7 +232,7 @@ const AboutPage = () => {
               </p>
             </div>
 
-            <div className="bg-white dark:bg-gray-800 p-8 rounded-sm border-t-4 border-black dark:border-white border-x border-b border-gray-100 dark:border-gray-700 shadow-sm">
+            <div className="bg-white dark:bg-gray-800 p-8 rounded-xl border-t-4 border-black dark:border-white border-x border-b border-gray-100 dark:border-gray-700 shadow-sm">
               <span className="text-xs font-bold uppercase tracking-[3px] text-primary block mb-2">Our Mission</span>
               <h3 className="text-xl font-bold text-black dark:text-white mb-4">Engineering Excellence & Accountable Delivery</h3>
               <p className="text-sm leading-relaxed text-body-color dark:text-gray-300">
@@ -251,11 +251,11 @@ const AboutPage = () => {
               {coreValues.map((val, idx) => (
                 <div
                   key={idx}
-                  className="bg-white dark:bg-gray-800 p-6 rounded-sm border border-gray-100 dark:border-gray-700 shadow-xs hover:border-primary transition-all"
+                  className="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-100 dark:border-gray-700 shadow-xs hover:border-primary transition-all"
                 >
                   <div className="flex items-center gap-3 mb-3">
                     <span className="h-2 w-2 rounded-full bg-primary"></span>
-                    <h4 className="text-sm font-bold uppercase tracking-wider text-black dark:text-white">
+                    <h4 className="text-base font-bold tracking-tight text-black dark:text-white">
                       {val.title}
                     </h4>
                   </div>
@@ -270,7 +270,7 @@ const AboutPage = () => {
       </section>
 
       {/* === Section 02: Corporate Profile & Regulatory Standing === */}
-      <section id="corporate-standing" className="py-20 border-t border-gray-100 dark:border-gray-800">
+      <section id="corporate-standing" className="redesign-section company-section py-20 border-t border-gray-100 dark:border-gray-800">
         <div className="container max-w-[1150px]">
           <div className="mb-14 border-l-4 border-primary pl-5">
             <span className="text-xs font-bold uppercase tracking-[4px] text-primary block mb-2">Regulatory Compliance</span>
@@ -283,7 +283,7 @@ const AboutPage = () => {
           </div>
 
           {/* Registration Details Table */}
-          <div className="mb-12 overflow-x-auto rounded-sm border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm">
+          <div className="mb-12 overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm">
             <table className="w-full text-left text-xs md:text-sm">
               <thead className="bg-gray-100 dark:bg-gray-900/50 text-black dark:text-white uppercase font-bold text-[11px] tracking-wider border-b border-gray-200 dark:border-gray-700">
                 <tr>
@@ -340,11 +340,11 @@ const AboutPage = () => {
             {corporateLicences.map((licence, idx) => (
               <div
                 key={idx}
-                className="bg-white dark:bg-gray-800 p-6 rounded-sm border border-gray-200 dark:border-gray-700 shadow-sm flex flex-col justify-between"
+                className="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/10 px-2.5 py-1 rounded">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-primary bg-primary/10 px-2.5 py-1 rounded">
                       Active Licence
                     </span>
                     <span className="text-[11px] text-body-color dark:text-gray-400">Exp: {licence.expires}</span>
@@ -367,7 +367,7 @@ const AboutPage = () => {
           </div>
 
           {/* Team Credentials */}
-          <div className="p-8 rounded-sm bg-gray-50 dark:bg-gray-800/40 border border-gray-200 dark:border-gray-700 mb-16">
+          <div className="p-8 rounded-xl bg-gray-50 dark:bg-gray-800/40 border border-gray-200 dark:border-gray-700 mb-16">
             <div className="mb-6">
               <span className="text-xs font-bold uppercase tracking-widest text-primary block mb-1">Human Capital</span>
               <h3 className="text-lg font-bold text-black dark:text-white">Staff Professional Certifications & Standards</h3>
@@ -378,7 +378,7 @@ const AboutPage = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {professionalCredentials.map((cred, cIdx) => (
-                <div key={cIdx} className="bg-white dark:bg-gray-800 p-5 rounded-sm border border-gray-100 dark:border-gray-700">
+                <div key={cIdx} className="bg-white dark:bg-gray-800 p-5 rounded-xl border border-gray-100 dark:border-gray-700">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-primary mb-2">{cred.domain}</h4>
                   <p className="text-xs font-semibold text-black dark:text-white leading-relaxed">{cred.certs}</p>
                 </div>
@@ -387,7 +387,7 @@ const AboutPage = () => {
           </div>
 
           {/* === About Page Consultation / Inquiry Form === */}
-          <div id="about-form" className="bg-gray-50 dark:bg-gray-800/60 p-8 md:p-12 rounded-sm border border-gray-200 dark:border-gray-700 shadow-md">
+          <div id="about-form" className="bg-gray-50 dark:bg-gray-800/60 p-8 md:p-12 rounded-xl border border-gray-200 dark:border-gray-700 shadow-md">
             <div className="max-w-[700px] mb-8">
               <span className="text-xs font-bold uppercase tracking-[3px] text-primary block mb-2">
                 Direct Inquiry
@@ -401,13 +401,13 @@ const AboutPage = () => {
             </div>
 
             {status.type === "success" && (
-              <div className="mb-6 p-4 rounded-sm bg-green-500/10 border border-green-500/30 text-green-700 dark:text-green-400 text-xs md:text-sm">
+              <div className="mb-6 p-4 rounded-xl bg-green-500/10 border border-green-500/30 text-green-700 dark:text-green-400 text-xs md:text-sm">
                 {status.message}
               </div>
             )}
 
             {status.type === "error" && (
-              <div className="mb-6 p-4 rounded-sm bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-xs md:text-sm">
+              <div className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-xs md:text-sm">
                 {status.message}
               </div>
             )}
@@ -416,7 +416,7 @@ const AboutPage = () => {
               <div className="-mx-4 flex flex-wrap">
                 <div className="w-full px-4 md:w-1/2">
                   <div className="mb-4">
-                    <label className="mb-1.5 block text-[10px] uppercase tracking-widest font-bold text-dark dark:text-white">
+                    <label className="mb-1.5 block text-[11px] uppercase tracking-widest font-bold text-dark dark:text-white">
                       Full Name *
                     </label>
                     <input
@@ -426,14 +426,14 @@ const AboutPage = () => {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="e.g., Adamu Omari"
-                      className="w-full rounded-sm border border-stroke bg-white px-4 py-2.5 text-xs md:text-sm text-body-color outline-none focus:border-primary dark:border-transparent dark:bg-[#2C303B] dark:text-body-color-dark dark:focus:border-primary transition-all"
+                      className="w-full rounded-xl border border-stroke bg-white px-4 py-2.5 text-xs md:text-sm text-body-color outline-none focus:border-primary dark:border-transparent dark:bg-[#2C303B] dark:text-body-color-dark dark:focus:border-primary transition-all"
                     />
                   </div>
                 </div>
 
                 <div className="w-full px-4 md:w-1/2">
                   <div className="mb-4">
-                    <label className="mb-1.5 block text-[10px] uppercase tracking-widest font-bold text-dark dark:text-white">
+                    <label className="mb-1.5 block text-[11px] uppercase tracking-widest font-bold text-dark dark:text-white">
                       Official Email *
                     </label>
                     <input
@@ -443,14 +443,14 @@ const AboutPage = () => {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="e.g., adamu@institution.co.tz"
-                      className="w-full rounded-sm border border-stroke bg-white px-4 py-2.5 text-xs md:text-sm text-body-color outline-none focus:border-primary dark:border-transparent dark:bg-[#2C303B] dark:text-body-color-dark dark:focus:border-primary transition-all"
+                      className="w-full rounded-xl border border-stroke bg-white px-4 py-2.5 text-xs md:text-sm text-body-color outline-none focus:border-primary dark:border-transparent dark:bg-[#2C303B] dark:text-body-color-dark dark:focus:border-primary transition-all"
                     />
                   </div>
                 </div>
 
                 <div className="w-full px-4 md:w-1/2">
                   <div className="mb-4">
-                    <label className="mb-1.5 block text-[10px] uppercase tracking-widest font-bold text-dark dark:text-white">
+                    <label className="mb-1.5 block text-[11px] uppercase tracking-widest font-bold text-dark dark:text-white">
                       Organization / Mining Co.
                     </label>
                     <input
@@ -459,14 +459,14 @@ const AboutPage = () => {
                       value={formData.organization}
                       onChange={handleChange}
                       placeholder="e.g., Bank / Ministry / Mine"
-                      className="w-full rounded-sm border border-stroke bg-white px-4 py-2.5 text-xs md:text-sm text-body-color outline-none focus:border-primary dark:border-transparent dark:bg-[#2C303B] dark:text-body-color-dark dark:focus:border-primary transition-all"
+                      className="w-full rounded-xl border border-stroke bg-white px-4 py-2.5 text-xs md:text-sm text-body-color outline-none focus:border-primary dark:border-transparent dark:bg-[#2C303B] dark:text-body-color-dark dark:focus:border-primary transition-all"
                     />
                   </div>
                 </div>
 
                 <div className="w-full px-4 md:w-1/2">
                   <div className="mb-4">
-                    <label className="mb-1.5 block text-[10px] uppercase tracking-widest font-bold text-dark dark:text-white">
+                    <label className="mb-1.5 block text-[11px] uppercase tracking-widest font-bold text-dark dark:text-white">
                       Phone Number
                     </label>
                     <input
@@ -475,14 +475,14 @@ const AboutPage = () => {
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="+255 7XX XXX XXX"
-                      className="w-full rounded-sm border border-stroke bg-white px-4 py-2.5 text-xs md:text-sm text-body-color outline-none focus:border-primary dark:border-transparent dark:bg-[#2C303B] dark:text-body-color-dark dark:focus:border-primary transition-all"
+                      className="w-full rounded-xl border border-stroke bg-white px-4 py-2.5 text-xs md:text-sm text-body-color outline-none focus:border-primary dark:border-transparent dark:bg-[#2C303B] dark:text-body-color-dark dark:focus:border-primary transition-all"
                     />
                   </div>
                 </div>
 
                 <div className="w-full px-4">
                   <div className="mb-6">
-                    <label className="mb-1.5 block text-[10px] uppercase tracking-widest font-bold text-dark dark:text-white">
+                    <label className="mb-1.5 block text-[11px] uppercase tracking-widest font-bold text-dark dark:text-white">
                       Consultation Details / Scope *
                     </label>
                     <textarea
@@ -492,7 +492,7 @@ const AboutPage = () => {
                       value={formData.message}
                       onChange={handleChange}
                       placeholder="Specify your technical, compliance, or mining requirements..."
-                      className="w-full resize-none rounded-sm border border-stroke bg-white px-4 py-2.5 text-xs md:text-sm text-body-color outline-none focus:border-primary dark:border-transparent dark:bg-[#2C303B] dark:text-body-color-dark dark:focus:border-primary transition-all"
+                      className="w-full resize-none rounded-xl border border-stroke bg-white px-4 py-2.5 text-xs md:text-sm text-body-color outline-none focus:border-primary dark:border-transparent dark:bg-[#2C303B] dark:text-body-color-dark dark:focus:border-primary transition-all"
                     ></textarea>
                   </div>
                 </div>
@@ -501,7 +501,7 @@ const AboutPage = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="inline-flex items-center justify-center gap-2 rounded-sm bg-primary px-8 py-3.5 text-[11px] font-bold uppercase tracking-[2px] text-white shadow-submit duration-300 hover:bg-primary/90 hover:shadow-lg active:scale-95 transition-all disabled:opacity-70 disabled:pointer-events-none"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-8 py-3.5 text-[11px] font-bold uppercase tracking-[2px] text-white shadow-submit duration-300 hover:bg-primary/90 hover:shadow-lg active:scale-95 transition-all disabled:opacity-70 disabled:pointer-events-none"
                   >
                     {loading && <FiLoader className="animate-spin text-sm" />}
                     <span>{loading ? "Sending..." : "Submit Consultation Request"}</span>
@@ -515,7 +515,7 @@ const AboutPage = () => {
       </section>
 
       {/* === Action CTA === */}
-      <section className="py-16 bg-primary text-white">
+      <section className="redesign-section company-section py-16 bg-primary text-white">
         <div className="container max-w-[900px] text-center">
           <h2 className="text-2xl md:text-3xl font-bold uppercase tracking-tight mb-4">
             Partner with an Accountable Tanzanian ICT Leader
@@ -526,13 +526,13 @@ const AboutPage = () => {
           <div className="flex flex-wrap justify-center gap-4">
             <a
               href="#about-form"
-              className="rounded-sm bg-white px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-primary hover:bg-gray-100 transition-all shadow-lg"
+              className="rounded-xl bg-white px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-primary hover:bg-gray-100 transition-all shadow-lg"
             >
               Request Consultation
             </a>
             <Link
               href="/mining"
-              className="rounded-sm border border-white px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-white/10 transition-all"
+              className="rounded-xl border border-white px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-white/10 transition-all"
             >
               Explore Mining Solutions
             </Link>

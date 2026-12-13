@@ -87,7 +87,7 @@ const PlatformManagementPage = () => {
       />
 
       {/* === Section: Hero / Problem Space === */}
-      <section className="py-16 md:py-20 border-b border-gray-100 dark:border-gray-800">
+      <section className="redesign-section service-section py-16 md:py-20 border-b border-gray-100 dark:border-gray-800">
         <div className="container max-w-[1150px]">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
@@ -106,13 +106,13 @@ const PlatformManagementPage = () => {
               <div className="flex flex-wrap gap-4">
                 <a
                   href="#platform-governance"
-                  className="rounded-sm bg-primary px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-md hover:bg-primary/90 transition-all"
+                  className="rounded-xl bg-primary px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-md hover:bg-primary/90 transition-all"
                 >
                   Explore Governance
                 </a>
                 <a
                   href="/contact"
-                  className="rounded-sm border border-gray-300 dark:border-gray-700 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-black dark:text-white hover:border-primary transition-all"
+                  className="rounded-xl border border-gray-300 dark:border-gray-700 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-black dark:text-white hover:border-primary transition-all"
                 >
                   Talk to an Expert
                 </a>
@@ -120,8 +120,8 @@ const PlatformManagementPage = () => {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="bg-gray-50 dark:bg-gray-800/60 p-8 rounded-sm border border-gray-200 dark:border-gray-700 shadow-lg">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-black dark:text-white mb-4 border-b border-gray-200 dark:border-gray-700 pb-3">
+              <div className="bg-gray-50 dark:bg-gray-800/60 p-8 rounded-xl border border-gray-200 dark:border-gray-700 shadow-lg">
+                <h3 className="text-base font-bold tracking-tight text-black dark:text-white mb-4 border-b border-gray-200 dark:border-gray-700 pb-3">
                   Operational Control
                 </h3>
                 <ul className="space-y-3 text-xs">
@@ -149,7 +149,7 @@ const PlatformManagementPage = () => {
       </section>
 
       {/* === Section: The Engineering Grid (Strict Reference Style) === */}
-      <section className="py-20 bg-gray-50/50 dark:bg-gray-900/10 border-y border-gray-100 dark:border-gray-800">
+      <section className="redesign-section service-section py-20 bg-gray-50/50 dark:bg-gray-900/10 border-y border-gray-100 dark:border-gray-800">
         <div className="container max-w-[1150px]">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
             <div className="max-w-xl">
@@ -173,7 +173,7 @@ const PlatformManagementPage = () => {
                 <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-100 transition-opacity">
                    <FiActivity className="text-primary" />
                 </div>
-                <p className="text-[10px] font-bold text-primary uppercase tracking-[2px] mb-4">{cat.tag}</p>
+                <p className="text-[11px] font-bold text-primary uppercase tracking-[2px] mb-4">{cat.tag}</p>
                 <h4 className="text-[15px] font-bold text-black dark:text-white mb-4 leading-tight group-hover:text-primary transition-colors">{cat.title}</h4>
                 <div className="w-8 h-[2px] bg-gray-200 group-hover:w-full group-hover:bg-primary transition-all duration-500"></div>
               </motion.div>
@@ -190,13 +190,13 @@ const PlatformManagementPage = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 20 }}
-              className="bg-white dark:bg-gray-dark w-full max-w-2xl rounded-sm border-t-4 border-primary shadow-2xl"
+              className="bg-white dark:bg-gray-dark w-full max-w-2xl rounded-xl border-t-4 border-primary shadow-2xl"
             >
               <div className="p-8 border-b border-gray-100 dark:border-gray-800 flex justify-between items-start">
                 <div>
                   <div className="flex items-center gap-2 mb-2 text-primary">
                     {React.createElement(categories[selectedCategory].icon, { className: "text-xl" })}
-                    <span className="text-[10px] font-bold uppercase tracking-[3px]">{categories[selectedCategory].tag}</span>
+                    <span className="text-[11px] font-bold uppercase tracking-[3px]">{categories[selectedCategory].tag}</span>
                   </div>
                   <h3 className="text-xl font-bold text-black dark:text-white uppercase tracking-tight">{categories[selectedCategory].title}</h3>
                 </div>
@@ -223,7 +223,7 @@ const PlatformManagementPage = () => {
                     {categories[selectedCategory].content.deliverables.map((item, i) => (
                       <div key={i} className="flex items-center gap-3">
                         <FiCheckCircle className="text-primary text-[14px]" />
-                        <span className="text-[12px] font-medium">{item}</span>
+                        <span className="text-[13px] font-medium">{item}</span>
                       </div>
                     ))}
                   </div>
@@ -233,7 +233,7 @@ const PlatformManagementPage = () => {
               <div className="p-6 border-t border-gray-100 dark:border-gray-800 flex justify-end bg-gray-50/50 dark:bg-gray-900/30">
                 <button 
                   onClick={() => setSelectedCategory(null)} 
-                  className="px-8 py-3 bg-primary text-white text-[10px] font-bold uppercase tracking-[2px] shadow-lg hover:shadow-primary/20 transition-all"
+                  className="px-8 py-3 bg-primary text-white text-[11px] font-bold uppercase tracking-[2px] shadow-lg hover:shadow-primary/20 transition-all"
                 >
                   Terminate Review
                 </button>

@@ -37,15 +37,15 @@ export default function AgriculturePage() {
   return (
     <main className="bg-white font-sans text-gray-700 antialiased dark:bg-gray-dark dark:text-gray-300">
       <Breadcrumb pageName="Smart Agriculture IoT" description="A connected foundation for more visible, efficient and data-driven agricultural operations." />
-      <section className="border-b border-gray-100 py-16 dark:border-gray-800 md:py-24">
+      <section className="redesign-section service-section border-b border-gray-100 py-16 dark:border-gray-800 md:py-24">
         <div className="container grid max-w-[1150px] items-center gap-12 lg:grid-cols-2">
           <div>
             <span className="mb-4 inline-block rounded bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-primary">Connected agriculture</span>
             <h1 className="mb-6 text-3xl font-bold leading-tight text-black dark:text-white sm:text-4xl">Turn farm operations into actionable intelligence.</h1>
             <p className="mb-6 leading-relaxed text-body-color dark:text-gray-300">Large farms need timely information across dispersed people, assets and production zones. Smart Agriculture IoT brings workforce identification, field sensors, connectivity and centralized analytics together to help management move from manual reporting to proactive decisions.</p>
             <div className="flex flex-wrap gap-4">
-              <Link href="/contact" className="rounded-sm bg-primary px-7 py-4 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-primary/90">Discuss your farm requirements</Link>
-              <a href="#implementation" className="rounded-sm border border-gray-300 px-7 py-4 text-xs font-bold uppercase tracking-wider text-black transition hover:border-primary dark:border-gray-700 dark:text-white">Explore the phases</a>
+              <Link href="/contact" className="rounded-xl bg-primary px-7 py-4 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-primary/90">Discuss your farm requirements</Link>
+              <a href="#implementation" className="rounded-xl border border-gray-300 px-7 py-4 text-xs font-bold uppercase tracking-wider text-black transition hover:border-primary dark:border-gray-700 dark:text-white">Explore the phases</a>
             </div>
           </div>
           <div className="rounded-xl bg-gray-50 p-8 dark:bg-gray-900 sm:p-10">
@@ -57,7 +57,7 @@ export default function AgriculturePage() {
         </div>
       </section>
       <AgricultureChallenges />
-      <section className="py-16 md:py-24">
+      <section className="redesign-section service-section py-16 md:py-24">
         <div className="container max-w-[1150px]">
           <p className="mb-3 text-xs font-bold uppercase tracking-widest text-primary">The solution</p>
           <h2 className="mb-4 text-3xl font-bold text-black dark:text-white">A connected agricultural ecosystem</h2>
@@ -66,7 +66,7 @@ export default function AgriculturePage() {
         </div>
       </section>
       <AgricultureTechnicalDetails />
-      <section id="implementation" className="bg-gray-50 py-16 dark:bg-gray-900 md:py-24">
+      <section id="implementation" className="redesign-section service-section bg-gray-50 py-16 dark:bg-gray-900 md:py-24">
         <div className="container max-w-[1150px]">
           <p className="mb-3 text-xs font-bold uppercase tracking-widest text-primary">A phased approach</p>
           <h2 className="mb-4 text-3xl font-bold text-black dark:text-white">Build the foundation. Expand the intelligence.</h2>
@@ -76,12 +76,12 @@ export default function AgriculturePage() {
         </div>
       </section>
       <AgricultureCommandCentre />
-      <section className="py-16 md:py-24"><div className="container max-w-[1150px]">
+      <section className="redesign-section service-section py-16 md:py-24"><div className="container max-w-[1150px]">
         <p className="mb-3 text-xs font-bold uppercase tracking-widest text-primary">Phase one in practice</p><h2 className="mb-4 text-3xl font-bold text-black dark:text-white">A simple workforce workflow</h2><p className="mb-10 max-w-3xl leading-relaxed text-body-color dark:text-gray-300">A practical first step towards more reliable attendance, accountability and operational reporting.</p>
         <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">{steps.map(([title, text], index) => <li key={title} className="border-t-2 border-primary pt-5"><span className="text-xs font-bold text-primary">0{index + 1}</span><h3 className="mb-2 mt-2 font-bold text-black dark:text-white">{title}</h3><p className="text-sm leading-relaxed text-body-color dark:text-gray-400">{text}</p></li>)}</ol>
       </div></section>
       <AgricultureBenefits />
-      <section className="border-t border-gray-100 py-16 dark:border-gray-800"><div className="container grid max-w-[1150px] gap-10 md:grid-cols-2"><div><FiLock className="mb-4 text-3xl text-primary" aria-hidden="true" /><h2 className="mb-4 text-2xl font-bold text-black dark:text-white">Security and data protection</h2><p className="text-sm leading-relaxed text-body-color dark:text-gray-300">Operational and employee information needs appropriate safeguards. The proposed approach includes user authentication, role-based access, secure communications and storage, device security, network segmentation where appropriate, encryption, system logging, backups, security monitoring and data protection controls.</p></div><div><h2 className="mb-4 text-2xl font-bold text-black dark:text-white">Designed for better decisions</h2><p className="mb-6 text-sm leading-relaxed text-body-color dark:text-gray-300">Improve visibility and accountability, optimize labor and resources, reduce reporting delays and create a scalable foundation for future smart farming initiatives.</p><Link href="/contact" className="inline-block rounded-sm bg-primary px-7 py-4 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-primary/90">Talk to our team</Link></div></div></section>
+      <section className="redesign-section service-section border-t border-gray-100 py-16 dark:border-gray-800"><div className="container grid max-w-[1150px] gap-10 md:grid-cols-2"><div><FiLock className="mb-4 text-3xl text-primary" aria-hidden="true" /><h2 className="mb-4 text-2xl font-bold text-black dark:text-white">Security and data protection</h2><p className="text-sm leading-relaxed text-body-color dark:text-gray-300">Operational and employee information needs appropriate safeguards. The proposed approach includes user authentication, role-based access, secure communications and storage, device security, network segmentation where appropriate, encryption, system logging, backups, security monitoring and data protection controls.</p></div><div><h2 className="mb-4 text-2xl font-bold text-black dark:text-white">Designed for better decisions</h2><p className="mb-6 text-sm leading-relaxed text-body-color dark:text-gray-300">Improve visibility and accountability, optimize labor and resources, reduce reporting delays and create a scalable foundation for future smart farming initiatives.</p><Link href="/contact" className="inline-block rounded-xl bg-primary px-7 py-4 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-primary/90">Talk to our team</Link></div></div></section>
     </main>
   );
 }

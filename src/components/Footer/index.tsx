@@ -6,6 +6,10 @@ const Footer = () => {
   return (
     <>
       <footer className="relative z-10 bg-white pt-16 dark:bg-gray-dark md:pt-20 lg:pt-24 font-sans antialiased border-t border-gray-100 dark:border-gray-800">
+        <div className="container footer-intro">
+          <div><span>LET’S BUILD WHAT’S NEXT</span><h2>Ready to move forward<br />with confidence?</h2></div>
+          <Link href="/contact">Start a conversation <span aria-hidden="true">↗</span></Link>
+        </div>
         <div className="container">
           <div className="-mx-4 flex flex-wrap">
             {/* Branding & Socials */}

@@ -42,10 +42,10 @@ const MDNote = () => {
     <section className="py-16 md:py-20 bg-gray-50/50 dark:bg-gray-900/30 border-b border-gray-100 dark:border-gray-800">
       <div className="container max-w-[1150px]">
         {/* Note from MD Card */}
-        <div className="mb-16 bg-white dark:bg-gray-800 p-8 md:p-12 rounded-sm border-l-4 border-primary shadow-sm border-y border-r border-gray-100 dark:border-gray-700">
+        <div className="mb-16 bg-white dark:bg-gray-800 p-8 md:p-12 rounded-xl border-l-4 border-primary shadow-sm border-y border-r border-gray-100 dark:border-gray-700">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 border-b border-gray-100 dark:border-gray-700 pb-4">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-[3px] text-primary block">
+              <span className="text-[11px] font-bold uppercase tracking-[3px] text-primary block">
                 Executive Leadership
               </span>
               <h3 className="text-xl md:text-2xl font-bold text-black dark:text-white">
@@ -95,7 +95,7 @@ const MDNote = () => {
             {differentiators.map((diff, idx) => (
               <div
                 key={idx}
-                className="bg-white dark:bg-gray-800 p-6 rounded-sm border border-gray-100 dark:border-gray-700 shadow-xs hover:border-primary transition-all flex flex-col justify-between"
+                className="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-100 dark:border-gray-700 shadow-xs hover:border-primary transition-all flex flex-col justify-between"
               >
                 <div>
                   <h4 className="text-sm font-bold text-black dark:text-white mb-2 uppercase tracking-wide">
@@ -106,7 +106,7 @@ const MDNote = () => {
                   </p>
                 </div>
                 <div className="border-t border-gray-100 dark:border-gray-700 pt-3">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-primary block mb-0.5">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-primary block mb-0.5">
                     How We Prove It
                   </span>
                   <span className="text-xs font-medium text-black dark:text-gray-300">
@@ -119,7 +119,7 @@ const MDNote = () => {
 
           {/* What Clients Gain */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 bg-white dark:bg-gray-800 rounded-sm border border-gray-100 dark:border-gray-700 text-center">
+            <div className="p-6 bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 text-center">
               <div className="h-10 w-10 mx-auto rounded-full bg-primary/10 text-primary flex items-center justify-center mb-3">
                 <FiShield size={20} />
               </div>
@@ -128,7 +128,7 @@ const MDNote = () => {
                 Reduced breach, outage and audit-failure exposure through layered, tested controls.
               </p>
             </div>
-            <div className="p-6 bg-white dark:bg-gray-800 rounded-sm border border-gray-100 dark:border-gray-700 text-center">
+            <div className="p-6 bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 text-center">
               <div className="h-10 w-10 mx-auto rounded-full bg-primary/10 text-primary flex items-center justify-center mb-3">
                 <FiTrendingUp size={20} />
               </div>
@@ -137,7 +137,7 @@ const MDNote = () => {
                 Proven playbooks, reusable accelerators and disciplined project governance (PMP/PRINCE2).
               </p>
             </div>
-            <div className="p-6 bg-white dark:bg-gray-800 rounded-sm border border-gray-100 dark:border-gray-700 text-center">
+            <div className="p-6 bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 text-center">
               <div className="h-10 w-10 mx-auto rounded-full bg-primary/10 text-primary flex items-center justify-center mb-3">
                 <FiDollarSign size={20} />
               </div>

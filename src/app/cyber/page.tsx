@@ -97,7 +97,7 @@ const CyberSecurityPage = () => {
       />
 
       {/* === Technical Problem Space === */}
-      <section className="py-16 md:py-20 border-b border-gray-100 dark:border-gray-800">
+      <section className="redesign-section service-section py-16 md:py-20 border-b border-gray-100 dark:border-gray-800">
         <div className="container max-w-[1150px]">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
@@ -116,13 +116,13 @@ const CyberSecurityPage = () => {
               <div className="flex flex-wrap gap-4">
                 <Link
                   href="/contact"
-                  className="rounded-sm bg-primary px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-md hover:bg-primary/90 transition-all"
+                  className="rounded-xl bg-primary px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-md hover:bg-primary/90 transition-all"
                 >
                   Request Security Assessment
                 </Link>
                 <a
                   href="#operations-grid"
-                  className="rounded-sm border border-gray-300 dark:border-gray-700 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-black dark:text-white hover:border-primary transition-all"
+                  className="rounded-xl border border-gray-300 dark:border-gray-700 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-black dark:text-white hover:border-primary transition-all"
                 >
                   Explore Capabilities
                 </a>
@@ -130,8 +130,8 @@ const CyberSecurityPage = () => {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="bg-gray-50 dark:bg-gray-800/60 p-8 rounded-sm border border-gray-200 dark:border-gray-700 shadow-lg">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-black dark:text-white mb-4 border-b border-gray-200 dark:border-gray-700 pb-3">
+              <div className="bg-gray-50 dark:bg-gray-800/60 p-8 rounded-xl border border-gray-200 dark:border-gray-700 shadow-lg">
+                <h3 className="text-base font-bold tracking-tight text-black dark:text-white mb-4 border-b border-gray-200 dark:border-gray-700 pb-3">
                   Protective Technologies Stack
                 </h3>
                 <div className="space-y-3 text-xs">
@@ -159,7 +159,7 @@ const CyberSecurityPage = () => {
       </section>
 
       {/* === Incident Response Lifecycle === */}
-      <section className="py-16 bg-gray-50/50 dark:bg-gray-900/20 border-b border-gray-100 dark:border-gray-800">
+      <section className="redesign-section service-section py-16 bg-gray-50/50 dark:bg-gray-900/20 border-b border-gray-100 dark:border-gray-800">
         <div className="container max-w-[1150px]">
           <div className="text-center max-w-[650px] mx-auto mb-12">
             <span className="text-xs font-bold uppercase tracking-[4px] text-primary block mb-2">
@@ -175,7 +175,7 @@ const CyberSecurityPage = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-5 gap-4">
             {irPhases.map((phase, pIdx) => (
-              <div key={pIdx} className="bg-white dark:bg-gray-800 p-5 rounded-sm border border-gray-200 dark:border-gray-700 shadow-xs">
+              <div key={pIdx} className="bg-white dark:bg-gray-800 p-5 rounded-xl border border-gray-200 dark:border-gray-700 shadow-xs">
                 <span className="text-xl font-bold text-primary block mb-1">{phase.step}</span>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-black dark:text-white mb-2">{phase.name}</h4>
                 <p className="text-[11.5px] leading-relaxed text-body-color dark:text-gray-400">{phase.desc}</p>
@@ -186,7 +186,7 @@ const CyberSecurityPage = () => {
       </section>
 
       {/* === Core Capabilities Grid === */}
-      <section id="operations-grid" className="py-20">
+      <section id="operations-grid" className="redesign-section service-section py-20">
         <div className="container max-w-[1150px]">
           <div className="text-center max-w-[650px] mx-auto mb-16">
             <span className="text-xs font-bold uppercase tracking-[4px] text-primary block mb-2">
@@ -207,14 +207,14 @@ const CyberSecurityPage = () => {
                   initial="hidden"
                   whileInView="visible"
                   onClick={() => setSelectedOperation(idx)}
-                  className="cursor-pointer bg-white dark:bg-gray-800 p-7 rounded-sm border border-gray-100 dark:border-gray-700 shadow-sm hover:border-primary transition-all group flex flex-col justify-between"
+                  className="cursor-pointer bg-white dark:bg-gray-800 p-7 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm hover:border-primary transition-all group flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
                       <div className="h-10 w-10 rounded bg-primary/10 text-primary flex items-center justify-center">
                         <Icon size={20} />
                       </div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/5 px-2.5 py-1 rounded">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-primary bg-primary/5 px-2.5 py-1 rounded">
                         {item.tag}
                       </span>
                     </div>
@@ -246,11 +246,11 @@ const CyberSecurityPage = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 20 }}
-              className="bg-white dark:bg-gray-dark w-full max-w-xl rounded-sm border-t-4 border-primary shadow-2xl overflow-hidden"
+              className="bg-white dark:bg-gray-dark w-full max-w-xl rounded-xl border-t-4 border-primary shadow-2xl overflow-hidden"
             >
               <div className="p-6 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-[2px] text-primary">
+                  <span className="text-[11px] font-bold uppercase tracking-[2px] text-primary">
                     {securityOperations[selectedOperation].tag}
                   </span>
                   <h3 className="text-base font-bold text-black dark:text-white uppercase tracking-tight">
@@ -293,7 +293,7 @@ const CyberSecurityPage = () => {
               <div className="p-4 border-t border-gray-100 dark:border-gray-800 flex justify-end bg-gray-50/50 dark:bg-gray-800/20">
                 <button
                   onClick={() => setSelectedOperation(null)}
-                  className="px-6 py-2.5 bg-primary text-white text-[11px] font-bold uppercase tracking-wider rounded-sm hover:bg-primary/90 transition-all"
+                  className="px-6 py-2.5 bg-primary text-white text-[11px] font-bold uppercase tracking-wider rounded-xl hover:bg-primary/90 transition-all"
                 >
                   Close
                 </button>

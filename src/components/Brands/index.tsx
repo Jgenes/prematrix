@@ -26,19 +26,19 @@ const Brands = () => {
 
         {/* Client Needs Summary from Page 29 */}
         <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 pt-8 border-t border-gray-200/60 dark:border-gray-800 text-center md:text-left">
-          <div className="p-4 bg-white dark:bg-gray-800 rounded-sm border border-gray-100 dark:border-gray-700/60 shadow-xs">
+          <div className="p-4 bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700/60 shadow-xs">
             <h3 className="text-xs font-bold uppercase tracking-wider text-primary mb-1">Safety & Inspection</h3>
             <p className="text-[11.5px] leading-relaxed text-body-color dark:text-gray-400">
               Underground pre-entry inspection drones, surface surveys, and hazard visibility before personnel enter headings.
             </p>
           </div>
-          <div className="p-4 bg-white dark:bg-gray-800 rounded-sm border border-gray-100 dark:border-gray-700/60 shadow-xs">
+          <div className="p-4 bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700/60 shadow-xs">
             <h3 className="text-xs font-bold uppercase tracking-wider text-primary mb-1">Security & Site IT</h3>
             <p className="text-[11.5px] leading-relaxed text-body-color dark:text-gray-400">
               CCTV, access control, control room video walls, site data rooms, resilient networks, and 3-2-1 backup systems.
             </p>
           </div>
-          <div className="p-4 bg-white dark:bg-gray-800 rounded-sm border border-gray-100 dark:border-gray-700/60 shadow-xs">
+          <div className="p-4 bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700/60 shadow-xs">
             <h3 className="text-xs font-bold uppercase tracking-wider text-primary mb-1">Power & People</h3>
             <p className="text-[11.5px] leading-relaxed text-body-color dark:text-gray-400">
               Solar, battery hybrid, generator power, plus vetted skilled and general Tanzanian manpower for operations.
@@ -56,7 +56,7 @@ const SingleBrand = ({ brand }: { brand: Brand }) => {
   const { href, image, imageLight, name, sector } = brand;
 
   return (
-    <div className="flex flex-col items-center justify-between p-4 bg-white dark:bg-gray-800 rounded-sm border border-gray-100 dark:border-gray-700/60 shadow-xs hover:border-primary transition-all group">
+    <div className="flex flex-col items-center justify-between p-4 bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700/60 shadow-xs hover:border-primary transition-all group">
       <div className="relative w-full h-16 flex items-center justify-center mb-2">
         <Image
           src={imageLight || image}
