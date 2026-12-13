@@ -70,7 +70,6 @@ const Footer = () => {
                 <ul className="space-y-3">
                   {[
                     { name: "About PrimeMatrix", href: "/about" },
-                    { name: "Corporate Standing", href: "/about#corporate-standing" },
                     { name: "Training Academy", href: "/training" },
                     { name: "Research & Insights", href: "/insights" },
                     { name: "Contact & Support", href: "/contact" },
