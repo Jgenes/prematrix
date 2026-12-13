@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import ContentSections from "@/components/InnerPage/ContentSections";
 import Breadcrumb from "@/components/Common/Breadcrumb";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -167,44 +168,7 @@ const DataProtectionPage = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {pdpaPhases.map((phase, idx) => {
-              const Icon = phase.icon;
-              return (
-                <motion.div
-                  key={idx}
-                  variants={fadeUp}
-                  initial="hidden"
-                  whileInView="visible"
-                  onClick={() => setSelectedPhase(idx)}
-                  className="cursor-pointer bg-white dark:bg-gray-800 p-7 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm hover:border-primary transition-all group flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="h-8 w-8 rounded bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">
-                        {phase.step}
-                      </span>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-primary bg-primary/5 px-2 py-0.5 rounded">
-                        {phase.tag}
-                      </span>
-                    </div>
-                    <h3 className="text-base font-bold text-black dark:text-white mb-2 group-hover:text-primary transition-colors">
-                      {phase.name}
-                    </h3>
-                    <p className="text-xs text-body-color dark:text-gray-400 leading-relaxed mb-4">
-                      {phase.activities}
-                    </p>
-                  </div>
-                  <div className="border-t border-gray-100 dark:border-gray-700 pt-3">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-primary flex items-center gap-1">
-                      <span>View deliverables</span>
-                      <FiArrowRight size={12} />
-                    </span>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
+          <ContentSections label="PDPA implementation phases" items={pdpaPhases.map(phase => ({ title: phase.name, tag: `Phase ${phase.step} · ${phase.tag}`, icon: phase.icon, intro: phase.activities, sections: [{ label: "Deliverables", points: phase.deliverables }] }))} />
         </div>
       </section>
 

@@ -62,7 +62,7 @@ export default function AgriculturePage() {
           <p className="mb-3 text-xs font-bold uppercase tracking-widest text-primary">The solution</p>
           <h2 className="mb-4 text-3xl font-bold text-black dark:text-white">A connected agricultural ecosystem</h2>
           <p className="mb-10 max-w-3xl leading-relaxed text-body-color dark:text-gray-300">Combine field infrastructure and operational intelligence in a scalable platform designed around the needs of the farm.</p>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{capabilities.map(({ icon: Icon, title, text }) => <article key={title} className="rounded-lg border border-gray-100 p-7 dark:border-gray-800"><Icon className="mb-5 text-3xl text-primary" aria-hidden="true" /><h3 className="mb-3 text-lg font-bold text-black dark:text-white">{title}</h3><p className="text-sm leading-relaxed text-body-color dark:text-gray-400">{text}</p></article>)}</div>
+          <div className="industry-capabilities">{capabilities.map(({ icon: Icon, title, text }, index) => <article key={title}><span className="industry-cap-number">0{index + 1}</span><span className="industry-cap-icon"><Icon aria-hidden="true" /></span><div><h3>{title}</h3><p>{text}</p></div></article>)}</div>
         </div>
       </section>
       <AgricultureTechnicalDetails />
@@ -71,7 +71,7 @@ export default function AgriculturePage() {
           <p className="mb-3 text-xs font-bold uppercase tracking-widest text-primary">A phased approach</p>
           <h2 className="mb-4 text-3xl font-bold text-black dark:text-white">Build the foundation. Expand the intelligence.</h2>
           <p className="mb-10 max-w-3xl leading-relaxed text-body-color dark:text-gray-300">Begin with workforce management, then progressively integrate logistics, security and agricultural intelligence as operational needs evolve.</p>
-          <div className="grid gap-6 md:grid-cols-2">{phases.map(({ number, icon: Icon, title, text }) => <article key={number} className="rounded-lg bg-white p-7 dark:bg-gray-dark"><div className="mb-5 flex items-center justify-between"><span className="text-xs font-bold uppercase tracking-widest text-primary">Phase {number}</span><Icon className="text-2xl text-primary" aria-hidden="true" /></div><h3 className="mb-3 text-xl font-bold text-black dark:text-white">{title}</h3><p className="text-sm leading-relaxed text-body-color dark:text-gray-400">{text}</p></article>)}</div>
+          <ol className="industry-phase-list">{phases.map(({ number, icon: Icon, title, text }) => <li key={number}><span className="industry-phase-number">{number}</span><div><span className="industry-phase-label">IMPLEMENTATION PHASE</span><h3>{title}</h3><p>{text}</p></div><Icon className="industry-phase-icon" aria-hidden="true" /></li>)}</ol>
           <div className="mt-6 rounded-lg bg-primary p-8 text-white"><p className="mb-2 text-xs font-bold uppercase tracking-widest text-white/80">Final integration</p><h3 className="mb-3 text-2xl font-bold">Centralized Agri-SOC command centre</h3><p className="max-w-3xl text-sm leading-relaxed text-white/90">A unified operational platform brings workforce, fleet, security and agricultural data together with farm-wide visualization, dashboards, alerts, incident management and decision support.</p></div>
         </div>
       </section>

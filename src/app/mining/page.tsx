@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Breadcrumb from "@/components/Common/Breadcrumb";
+import ContentSections from "@/components/InnerPage/ContentSections";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -236,45 +237,7 @@ const MiningTechnologyPage = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {miningPillars.map((pillar, idx) => {
-              const Icon = pillar.icon;
-              return (
-                <motion.div
-                  key={idx}
-                  variants={fadeUp}
-                  initial="hidden"
-                  whileInView="visible"
-                  className="bg-white dark:bg-gray-800 p-8 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm hover:border-primary transition-all group flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="h-12 w-12 rounded bg-primary/10 text-primary flex items-center justify-center">
-                        <Icon size={24} />
-                      </div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-primary bg-primary/5 px-2.5 py-1 rounded">
-                        {pillar.tag}
-                      </span>
-                    </div>
-                    <h4 className="text-base font-bold text-black dark:text-white mb-3 group-hover:text-primary transition-colors">
-                      {pillar.title}
-                    </h4>
-                    <p className="text-xs leading-relaxed text-body-color dark:text-gray-400 mb-6">
-                      {pillar.desc}
-                    </p>
-                  </div>
-                  <div className="border-t border-gray-100 dark:border-gray-700/60 pt-4 space-y-2">
-                    {pillar.points.map((pt, pIdx) => (
-                      <div key={pIdx} className="flex items-center gap-2 text-[11px] text-body-color dark:text-gray-300">
-                        <span className="h-1.5 w-1.5 rounded-full bg-primary flex-shrink-0"></span>
-                        <span>{pt}</span>
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
+          <ContentSections label="Mining capability pillars" items={miningPillars.map(pillar => ({ title: pillar.title, tag: pillar.tag, icon: pillar.icon, intro: pillar.desc, sections: [{ label: "Key capabilities", points: pillar.points }] }))} />
         </div>
       </section>
 
@@ -317,25 +280,7 @@ const MiningTechnologyPage = () => {
           <h3 className="text-xs font-bold uppercase tracking-widest text-black dark:text-white mb-6">
             Underground Hazards Remote Inspection Detects
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {hazards.map((hazard, hIdx) => (
-              <div
-                key={hIdx}
-                className="p-6 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-xl shadow-sm hover:border-primary transition-colors"
-              >
-                <div className="flex items-center gap-3 mb-3">
-                  <FiAlertTriangle className="text-primary flex-shrink-0" size={18} />
-                  <h4 className="text-sm font-bold text-black dark:text-white uppercase">{hazard.name}</h4>
-                </div>
-                <p className="text-xs text-body-color dark:text-gray-400 mb-3">
-                  <strong className="text-black dark:text-white">Detection:</strong> {hazard.identification}
-                </p>
-                <p className="text-xs text-primary font-medium">
-                  <strong>Why it matters:</strong> {hazard.whyItMatters}
-                </p>
-              </div>
-            ))}
-          </div>
+          <ContentSections label="Underground hazards" items={hazards.map(hazard => ({ title: hazard.name, icon: FiAlertTriangle, intro: hazard.identification, sections: [{ label: "Detection", text: hazard.identification }, { label: "Why it matters", text: hazard.whyItMatters }] }))} />
 
           {/* Three Core Benefits */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 pt-8 border-t border-gray-100 dark:border-gray-800">

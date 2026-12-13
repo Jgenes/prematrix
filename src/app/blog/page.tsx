@@ -20,6 +20,7 @@ const Blog = () => {
 
       <section className="redesign-section editorial-section pt-[120px] pb-[120px]">
         <div className="container">
+          <div className="inner-editorial-intro"><div><span>ARTICLES & RESOURCES</span><h2>Explore the latest stories.</h2></div><p>Browse the articles below or visit our research hub for insights on digital security and governance.</p></div>
           <div className="-mx-4 flex flex-wrap justify-center">
             {blogData.map((blog) => (
               <div
