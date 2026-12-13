@@ -17,3 +17,13 @@
 .dark .ct-jump{background:#171c28;border-color:#30394a}.dark .ct-jump a{color:#bdc8db}.dark .ct-form-panel{background:#202a3b;border-color:#374258}.dark .ct-service-grid button{background:transparent;border-color:#374258}.dark .ct-service-grid{border-color:#374258}.dark .ct-process{background:#202a3b}.dark .ct-process ol{background:#171e2c;border-color:#374258}.dark .ct-process li{border-color:#46546a}.dark .ct-process .ct-kicker{color:#b5c5ff}.dark .ct-final-inner{background:#101c33}
 @media(max-width:850px){.ct-hero-photo{min-height:400px}.ct-enquiry-grid{grid-template-columns:1fr;gap:40px}.ct-process ol{grid-template-columns:repeat(2,1fr);gap:25px}}
 @media(max-width:560px){.ct-hero h1{font-size:clamp(38px,10vw,48px)}.ct-hero-photo{min-height:320px}.ct-service-grid{grid-template-columns:1fr}.ct-process ol{grid-template-columns:1fr;padding:24px}.ct-process li{padding-left:15px}.ct-form-panel{padding:24px}}
+/* Only the contact service selector uses these carousel dimensions. */
+.ct-service-carousel .card-carousel-track{align-items:stretch}
+.ct-service-carousel .card-carousel-track>button{display:flex;flex:0 0 calc((100% - 28px)/3);min-width:0;text-align:left;gap:17px;align-items:flex-start;padding:25px;border:1px solid #e2e9f3;border-radius:12px;background:#fff;cursor:pointer;scroll-snap-align:start;transition:border-color .2s}
+.ct-service-carousel .card-carousel-track>button:hover{border-color:var(--ct-blue)}
+.ct-service-carousel .card-carousel-track>button:hover strong{color:var(--ct-blue)}
+.dark .ct-service-carousel .card-carousel-track>button{background:#27334a;border-color:#43516a}
+.dark .ct-service-carousel .card-carousel-track>button:hover{border-color:#aebfff}
+@media(max-width:850px){.ct-service-carousel .card-carousel-track>button{flex-basis:calc((100% - 14px)/2)}}
+@media(max-width:560px){.ct-service-carousel .card-carousel-track>button{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.ct-service-carousel .card-carousel-track>button{transition:none}}
