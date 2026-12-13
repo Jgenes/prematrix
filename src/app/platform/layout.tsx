@@ -1,6 +1,3 @@
 import type { ReactNode } from "react";
-import InnerShell from "@/components/InnerPage/Shell";
 
-export default function Layout({ children }: { children: ReactNode }) {
-  return <InnerShell route="platform" type="service">{children}</InnerShell>;
-}
+export default function Layout({ children }: { children: ReactNode }) { return children; }
