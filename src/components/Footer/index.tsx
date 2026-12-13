@@ -69,6 +69,7 @@ const Footer = () => {
                 </h2>
                 <ul className="space-y-3">
                   {[
+                    { name: "Smart Agriculture IoT", href: "/agriculture" },
                     { name: "Mining Tech & Drones", href: "/mining" },
                     { name: "Infrastructure & Networks", href: "/engineering" },
                     { name: "Cybersecurity & Forensics", href: "/cyber" },
