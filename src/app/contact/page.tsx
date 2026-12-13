@@ -1,24 +1,6 @@
-import Breadcrumb from "@/components/Common/Breadcrumb";
-import Contact from "@/components/Contact";
+import type { Metadata } from "next";
+import ContactPage from "./ContactPage";
+import "./contact.css";
 
-import { Metadata } from "next";
-
-export const metadata: Metadata = {
-  title: "Contact & Support | Primematrix Tanzania Limited",
-  description: "Get in touch with Primematrix for institutional support, technical inquiries, and professional consulting services in Tanzania.",
-};
-
-const ContactPage = () => {
-  return (
-    <>
-      <Breadcrumb
-        pageName="Institutional Support"
-        description="Our technical and compliance teams are available to address your inquiries. Submit a formal request for consultancy, training, or technical support services."
-      />
-
-      <Contact />
-    </>
-  );
-};
-
-export default ContactPage;
+export const metadata: Metadata = { title: "Contact & Support | PrimeMatrix Tanzania", description: "Discuss technology projects, professional services and institutional enquiries with PrimeMatrix Tanzania." };
+export default function Page() { return <ContactPage />; }
