@@ -21,6 +21,12 @@ const menuData: Menu[] = [
     newTab: false,
     submenu: [
       {
+        id: 38,
+        title: "Smart Agriculture IoT",
+        path: "/agriculture",
+        newTab: false,
+      },
+      {
         id: 31,
         title: "Mining Technology & Security",
         path: "/mining",
