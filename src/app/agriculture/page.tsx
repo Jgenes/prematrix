@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumb from "@/components/Common/Breadcrumb";
+import { AgricultureBenefits, AgricultureChallenges, AgricultureCommandCentre, AgricultureTechnicalDetails } from "./ProposalDetails";
 import { FiActivity, FiBarChart2, FiCloud, FiCpu, FiLock, FiMapPin, FiRadio, FiShield, FiTruck, FiUsers } from "react-icons/fi";
 
 export const metadata: Metadata = {
@@ -55,6 +56,7 @@ export default function AgriculturePage() {
           </div>
         </div>
       </section>
+      <AgricultureChallenges />
       <section className="py-16 md:py-24">
         <div className="container max-w-[1150px]">
           <p className="mb-3 text-xs font-bold uppercase tracking-widest text-primary">The solution</p>
@@ -63,6 +65,7 @@ export default function AgriculturePage() {
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{capabilities.map(({ icon: Icon, title, text }) => <article key={title} className="rounded-lg border border-gray-100 p-7 dark:border-gray-800"><Icon className="mb-5 text-3xl text-primary" aria-hidden="true" /><h3 className="mb-3 text-lg font-bold text-black dark:text-white">{title}</h3><p className="text-sm leading-relaxed text-body-color dark:text-gray-400">{text}</p></article>)}</div>
         </div>
       </section>
+      <AgricultureTechnicalDetails />
       <section id="implementation" className="bg-gray-50 py-16 dark:bg-gray-900 md:py-24">
         <div className="container max-w-[1150px]">
           <p className="mb-3 text-xs font-bold uppercase tracking-widest text-primary">A phased approach</p>
@@ -72,11 +75,13 @@ export default function AgriculturePage() {
           <div className="mt-6 rounded-lg bg-primary p-8 text-white"><p className="mb-2 text-xs font-bold uppercase tracking-widest text-white/80">Final integration</p><h3 className="mb-3 text-2xl font-bold">Centralized Agri-SOC command centre</h3><p className="max-w-3xl text-sm leading-relaxed text-white/90">A unified operational platform brings workforce, fleet, security and agricultural data together with farm-wide visualization, dashboards, alerts, incident management and decision support.</p></div>
         </div>
       </section>
+      <AgricultureCommandCentre />
       <section className="py-16 md:py-24"><div className="container max-w-[1150px]">
         <p className="mb-3 text-xs font-bold uppercase tracking-widest text-primary">Phase one in practice</p><h2 className="mb-4 text-3xl font-bold text-black dark:text-white">A simple workforce workflow</h2><p className="mb-10 max-w-3xl leading-relaxed text-body-color dark:text-gray-300">A practical first step towards more reliable attendance, accountability and operational reporting.</p>
         <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">{steps.map(([title, text], index) => <li key={title} className="border-t-2 border-primary pt-5"><span className="text-xs font-bold text-primary">0{index + 1}</span><h3 className="mb-2 mt-2 font-bold text-black dark:text-white">{title}</h3><p className="text-sm leading-relaxed text-body-color dark:text-gray-400">{text}</p></li>)}</ol>
       </div></section>
-      <section className="border-t border-gray-100 py-16 dark:border-gray-800"><div className="container grid max-w-[1150px] gap-10 md:grid-cols-2"><div><FiLock className="mb-4 text-3xl text-primary" aria-hidden="true" /><h2 className="mb-4 text-2xl font-bold text-black dark:text-white">Security and data protection</h2><p className="text-sm leading-relaxed text-body-color dark:text-gray-300">Operational and employee information needs appropriate safeguards. The proposed approach includes access controls, secure storage and communications, network segmentation where appropriate, security monitoring and data protection controls.</p></div><div><h2 className="mb-4 text-2xl font-bold text-black dark:text-white">Designed for better decisions</h2><p className="mb-6 text-sm leading-relaxed text-body-color dark:text-gray-300">Improve visibility and accountability, optimize labor and resources, reduce reporting delays and create a scalable foundation for future smart farming initiatives.</p><Link href="/contact" className="inline-block rounded-sm bg-primary px-7 py-4 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-primary/90">Talk to our team</Link></div></div></section>
+      <AgricultureBenefits />
+      <section className="border-t border-gray-100 py-16 dark:border-gray-800"><div className="container grid max-w-[1150px] gap-10 md:grid-cols-2"><div><FiLock className="mb-4 text-3xl text-primary" aria-hidden="true" /><h2 className="mb-4 text-2xl font-bold text-black dark:text-white">Security and data protection</h2><p className="text-sm leading-relaxed text-body-color dark:text-gray-300">Operational and employee information needs appropriate safeguards. The proposed approach includes user authentication, role-based access, secure communications and storage, device security, network segmentation where appropriate, encryption, system logging, backups, security monitoring and data protection controls.</p></div><div><h2 className="mb-4 text-2xl font-bold text-black dark:text-white">Designed for better decisions</h2><p className="mb-6 text-sm leading-relaxed text-body-color dark:text-gray-300">Improve visibility and accountability, optimize labor and resources, reduce reporting delays and create a scalable foundation for future smart farming initiatives.</p><Link href="/contact" className="inline-block rounded-sm bg-primary px-7 py-4 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-primary/90">Talk to our team</Link></div></div></section>
     </main>
   );
 }
