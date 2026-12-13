@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CardCarousel from "@/components/Common/CardCarousel";
 import { FiArrowUpRight, FiShield, FiTrendingUp, FiDollarSign, FiLayers, FiCheckCircle, FiLock, FiActivity, FiMapPin, FiFileText } from "react-icons/fi";
 
 const differentiators = [
@@ -18,7 +19,7 @@ const outcomes = [
 export function ValueSection() {
   return <section className="value-section"><div className="container value-container">
       <div className="section-heading value-heading"><div><span className="editorial-label"><i /> THE PRIME MATRIX DIFFERENCE</span><h2>Built around<br /><em>what matters.</em></h2></div><div className="section-heading-aside"><p>Institutions rarely struggle with a lack of technology. They struggle with fragmented vendors, unclear accountability, security gaps, and compliance evidence that arrives too late. PrimeMatrix removes those friction points.</p></div></div>
-      <div className="value-grid">{differentiators.map(({ icon: Icon, title, what, proof }, index) => <article className="value-card" key={title}><div className="value-card-head"><span><Icon aria-hidden="true" /></span><small>0{index + 1}</small></div><h3>{title}</h3><p>{what}</p><div className="value-proof"><span>HOW WE PROVE IT</span><strong>{proof}</strong></div></article>)}</div>
+      <CardCarousel label="PrimeMatrix advantages">{differentiators.map(({ icon: Icon, title, what, proof }, index) => <article className="value-card" key={title}><div className="value-card-head"><span><Icon aria-hidden="true" /></span><small>0{index + 1}</small></div><h3>{title}</h3><p>{what}</p><div className="value-proof"><span>HOW WE PROVE IT</span><strong>{proof}</strong></div></article>)}</CardCarousel>
       <div className="outcomes-bar"><div><span>THE OUTCOME</span><h3>Made for<br />meaningful progress.</h3></div>{outcomes.map(({ icon: Icon, title, text }) => <div key={title}><Icon aria-hidden="true" /><h4>{title}</h4><p>{text}</p></div>)}</div>
     </div></section>;
 }
