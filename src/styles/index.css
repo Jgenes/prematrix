@@ -225,3 +225,17 @@ footer{background:#101b30!important;color:#d8e1f1} footer h2,footer .text-black,
 .leadership-visual .leadership-portrait-caption>span{display:block;font-size:10px;letter-spacing:.15em;font-weight:700;color:#dce5ff}
 .leadership-visual .leadership-portrait-caption strong{font-size:clamp(23px,2.4vw,32px);margin:8px 0 10px}
 @media(max-width:700px){.leadership-visual.leadership-portrait{min-height:440px}.leadership-portrait>img{object-position:center 30%}}
+/* The homepage orbit displays each service without changing the shared navigation. */
+.hero-orbit .orbit-service{width:36%;min-height:58px;display:flex;flex-direction:column;justify-content:center;padding:9px 12px;text-decoration:none;transition:border-color .2s,background-color .2s}
+.hero-orbit .orbit-service:hover{border-color:#9eb0e8;background:#263b68}
+.hero-orbit .orbit-service:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hero-orbit .orbit-service span{font-size:8px;line-height:1.2}
+.hero-orbit .orbit-service strong{font-size:11px;line-height:1.25;margin-top:4px}
+.orbit-service-1,.orbit-service-3,.orbit-service-5,.orbit-service-7{left:0}
+.orbit-service-2,.orbit-service-4,.orbit-service-6,.orbit-service-8{right:0}
+.orbit-service-1,.orbit-service-2{top:3%}
+.orbit-service-3,.orbit-service-4{top:27%}
+.orbit-service-5,.orbit-service-6{top:51%}
+.orbit-service-7,.orbit-service-8{top:75%}
+@media(max-width:700px){.hero-orbit .orbit-service{width:37%;min-height:50px;padding:6px 8px}.hero-orbit .orbit-service span{font-size:7px}.hero-orbit .orbit-service strong{font-size:9px;line-height:1.2;margin-top:3px}}
+@media(prefers-reduced-motion:reduce){.hero-orbit .orbit-service{transition:none}}
