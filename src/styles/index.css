@@ -231,11 +231,14 @@ footer{background:#101b30!important;color:#d8e1f1} footer h2,footer .text-black,
 .hero-orbit .orbit-service:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .hero-orbit .orbit-service span{font-size:8px;line-height:1.2}
 .hero-orbit .orbit-service strong{font-size:11px;line-height:1.25;margin-top:4px}
-.orbit-service-1,.orbit-service-3,.orbit-service-5,.orbit-service-7{left:0}
-.orbit-service-2,.orbit-service-4,.orbit-service-6,.orbit-service-8{right:0}
-.orbit-service-1,.orbit-service-2{top:3%}
-.orbit-service-3,.orbit-service-4{top:27%}
-.orbit-service-5,.orbit-service-6{top:51%}
-.orbit-service-7,.orbit-service-8{top:75%}
+/* Stagger labels around the centre instead of lining them up in rows. */
+.orbit-service-1{left:1%;top:1%}
+.orbit-service-2{right:1%;top:11%}
+.orbit-service-3{left:1%;top:24%}
+.orbit-service-4{right:0;top:34%}
+.orbit-service-5{left:0;top:47%}
+.orbit-service-6{right:1%;top:57%}
+.orbit-service-7{left:1%;top:70%}
+.orbit-service-8{right:0;top:80%}
 @media(max-width:700px){.hero-orbit .orbit-service{width:37%;min-height:50px;padding:6px 8px}.hero-orbit .orbit-service span{font-size:7px}.hero-orbit .orbit-service strong{font-size:9px;line-height:1.2;margin-top:3px}}
 @media(prefers-reduced-motion:reduce){.hero-orbit .orbit-service{transition:none}}
