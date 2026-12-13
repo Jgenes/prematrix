@@ -1,73 +1,17 @@
-import SingleFeature from "./SingleFeature";
+import Link from "next/link";
 import featuresData from "./featuresData";
 
-const Features = () => {
-  const operatingFramework = [
-    { step: "1", title: "Gap Analysis", desc: "Assess posture, data and risk across the estate" },
-    { step: "2", title: "Architecture", desc: "Design secure, regulator-ready compliant solutions" },
-    { step: "3", title: "Security Testing", desc: "Validate technical controls and resiliency before go-live" },
-    { step: "4", title: "Deployment", desc: "Implement, train staff, monitor and maintain SLAs" },
-  ];
+const framework = [
+  { step: "01", title: "Gap Analysis", desc: "Assess posture, data and risk across the estate" },
+  { step: "02", title: "Architecture", desc: "Design secure, regulator-ready compliant solutions" },
+  { step: "03", title: "Security Testing", desc: "Validate technical controls and resiliency before go-live" },
+  { step: "04", title: "Deployment", desc: "Implement, train staff, monitor and maintain SLAs" },
+];
 
-  return (
-    <section 
-      id="features" 
-      className="py-16 bg-white dark:bg-gray-dark md:py-20 lg:py-24 antialiased font-sans border-b border-gray-100 dark:border-gray-800"
-    >
-      <div className="container max-w-[1200px]">
-        
-        {/* Section Header */}
-        <div id="capabilities" className="mb-14 text-center">
-          <span className="text-xs font-bold uppercase tracking-[4px] text-primary block mb-2">
-            Service Portfolio
-          </span>
-          <h2 className="mb-3 text-3xl font-bold tracking-tight text-black dark:text-white md:text-3xl">
-            Eight Integrated Capability Pillars
-          </h2>
-          <p className="mx-auto max-w-[700px] text-sm leading-relaxed text-body-color dark:text-gray-300">
-            Eight capability pillars work independently or as a combined programme. Clients can start with a single service and grow into a complete managed ICT partnership.
-          </p>
-          <div className="mx-auto mt-4 h-[2px] w-12 bg-primary"></div>
-        </div>
-
-        {/* 8 Capability Pillars Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-          {featuresData.map((feature) => (
-            <div 
-              key={feature.id} 
-              className="p-7 rounded-xl border border-gray-100 dark:border-gray-800 bg-gray-50/40 dark:bg-gray-800/30 hover:bg-white dark:hover:bg-gray-800 hover:border-primary/50 transition-all duration-300 hover:shadow-md"
-            >
-              <SingleFeature feature={feature} />
-            </div>
-          ))}
-        </div>
-
-        {/* 4-Phase Operating Framework from Page 9 */}
-        <div className="p-8 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700">
-          <div className="text-center mb-8">
-            <h3 className="text-xs font-bold uppercase tracking-widest text-primary mb-1">Methodology</h3>
-            <h4 className="text-lg font-bold text-black dark:text-white">Our Four-Phase Operating Framework</h4>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {operatingFramework.map((phase) => (
-              <div key={phase.step} className="bg-white dark:bg-gray-800 p-5 rounded-xl border border-gray-100 dark:border-gray-700">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="flex h-7 w-7 items-center justify-center rounded bg-primary text-xs font-bold text-white">
-                    {phase.step}
-                  </span>
-                  <h5 className="text-sm font-bold text-black dark:text-white uppercase">{phase.title}</h5>
-                </div>
-                <p className="text-xs text-body-color dark:text-gray-400 leading-relaxed">
-                  {phase.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-      </div>
-    </section>
-  );
-};
-
-export default Features;
+export default function Features() {
+  return <section id="features" className="portfolio-section"><div className="container portfolio-container">
+    <div id="capabilities" className="portfolio-intro"><div><span className="section-kicker"><i /> OUR EXPERTISE / 01 · EIGHT INTEGRATED CAPABILITY PILLARS</span><h2>Complex challenges.<br /><em>Connected solutions.</em></h2></div><div><p>Eight capability pillars work independently or as a combined programme. Clients can start with a single service and grow into a complete managed ICT partnership.</p><span className="portfolio-index">THE PRIME MATRIX PORTFOLIO &nbsp; ↘</span></div></div>
+    <div className="portfolio-list">{featuresData.map(feature => <Link href={feature.link || "/contact"} className="portfolio-row" key={feature.id}><span className="portfolio-number">{feature.letter ? `0${feature.id} / ${feature.letter}` : feature.id}</span><div className="portfolio-name"><span className="portfolio-icon">{feature.icon}</span><h3>{feature.title}</h3></div><p>{feature.paragraph}</p><span className="portfolio-arrow" aria-label="Learn more">↗</span></Link>)}</div>
+    <div className="framework-panel"><div className="framework-intro"><span className="section-kicker"><i /> OUR METHODOLOGY / 02</span><h2>A clear path from<br /><em>strategy to delivery.</em></h2><p>Our Four-Phase Operating Framework</p></div><div className="framework-steps">{framework.map(item => <div key={item.step}><span>{item.step} /</span><h3>{item.title}</h3><p>{item.desc}</p></div>)}</div></div>
+  </div></section>;
+}
