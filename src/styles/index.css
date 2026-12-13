@@ -242,3 +242,9 @@ footer{background:#101b30!important;color:#d8e1f1} footer h2,footer .text-black,
 .orbit-service-8{left:4%;top:80%}
 @media(max-width:700px){.hero-orbit .orbit-service{width:37%;min-height:50px;padding:6px 8px}.hero-orbit .orbit-service span{font-size:7px}.hero-orbit .orbit-service strong{font-size:9px;line-height:1.2;margin-top:3px}}
 @media(prefers-reduced-motion:reduce){.hero-orbit .orbit-service{transition:none}}
+
+/* Compact the vertical transitions between homepage sections without changing the hero/header clearance. */
+.client-strip{padding-block:24px}
+.flagship-section,.solutions-section,.value-section,.clients-section,.leadership-section{padding-block:32px}
+.section-heading{margin-bottom:32px}
+@media(max-width:700px){.client-strip{padding-block:20px}.flagship-section,.solutions-section,.value-section,.clients-section,.leadership-section{padding-block:24px}.section-heading{margin-bottom:25px}}

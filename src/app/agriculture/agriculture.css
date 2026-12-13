@@ -20,3 +20,9 @@
 @media(max-width:900px){.ag-hero-grid,.ag-split{grid-template-columns:1fr;gap:40px}.ag-hero-image{min-height:420px}.ag-heading{grid-template-columns:1fr;gap:18px}.ag-section{padding:75px 0}.ag-architecture{grid-template-columns:repeat(2,1fr)}.ag-architecture li:not(:last-child):after{display:none}.ag-timeline{grid-template-columns:repeat(2,1fr);gap:30px}.agriculture-page .ag-carousel-card{flex-basis:calc((100% - 14px)/2)}.ag-final-inner{grid-template-columns:1fr}.ag-phases{grid-template-columns:1fr;gap:30px}}
 @media(max-width:560px){.ag-wrap{width:calc(100% - 36px)}.ag-hero{padding:125px 0 50px}.ag-hero h1{font-size:clamp(36px,10vw,48px)}.ag-hero-image{min-height:330px}.ag-image-label{left:18px;right:18px;bottom:18px}.ag-actions{align-items:stretch;flex-direction:column}.ag-btn{width:100%}.ag-nav>div{gap:23px}.ag-nav span{display:none}.ag-section{padding:65px 0}.agriculture-page .ag-carousel-card{flex-basis:100%}.ag-architecture,.ag-timeline,.ag-command-list{grid-template-columns:1fr}.ag-architecture li{padding:18px}.ag-architecture-number{margin-bottom:12px}.ag-phases,.ag-security-panel,.ag-final-inner{padding:26px}.ag-phases{margin-top:50px}.ag-overview-visual{padding:20px}.ag-node-grid span{padding:10px;font-size:11px}.ag-final{padding-bottom:55px}.ag-contact a{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){.ag-carousel-card,.ag-btn{transition:none}.ag-carousel-card:hover{transform:none}}
+/* Reduce vertical gaps without changing the content or hero clearance. */
+.agriculture-page .ag-section{padding-block:36px}
+.agriculture-page .ag-hero{padding-bottom:36px}
+.agriculture-page .ag-final{padding-bottom:36px}
+.agriculture-page .ag-phases{margin-top:40px}
+@media(max-width:560px){.agriculture-page .ag-section{padding-block:26px}.agriculture-page .ag-hero{padding-bottom:26px}.agriculture-page .ag-final{padding-bottom:26px}.agriculture-page .ag-phases{margin-top:30px}}

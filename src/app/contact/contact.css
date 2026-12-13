@@ -34,3 +34,9 @@
 .contact-page .ct-process{padding-block:32px}
 .contact-page .ct-final{padding-bottom:50px}
 @media(max-width:560px){.contact-page .ct-section{padding-block:38px}.contact-page .ct-services,.contact-page .ct-process{padding-block:28px}.contact-page .ct-final{padding-bottom:38px}}
+/* Match the tighter section rhythm used across the site. */
+.contact-page .ct-section{padding-block:36px}
+.contact-page .ct-hero{padding-bottom:36px}
+.contact-page .ct-services,.contact-page .ct-process{padding-block:28px}
+.contact-page .ct-final{padding-bottom:36px}
+@media(max-width:560px){.contact-page .ct-section{padding-block:26px}.contact-page .ct-hero{padding-bottom:26px}.contact-page .ct-services,.contact-page .ct-process{padding-block:24px}.contact-page .ct-final{padding-bottom:26px}}

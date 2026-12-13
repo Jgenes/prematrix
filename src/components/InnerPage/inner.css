@@ -69,3 +69,7 @@
 .inner-route-blog-details .editorial-section p,.inner-route-blog-sidebar .editorial-section p{line-height:1.85}
 .inner-route-blog-details .editorial-section img,.inner-route-blog-sidebar .editorial-section img{border-radius:14px}
 @media(max-width:767px){.inner-editorial .inner-editorial-intro{grid-template-columns:1fr;gap:15px}}
+/* Legacy editorial pages: avoid oversized gutters around article content. */
+.inner-editorial .editorial-section{padding-bottom:36px}
+.inner-shell .inner-next{padding-block:32px}
+@media(max-width:560px){.inner-editorial .editorial-section{padding-bottom:26px}.inner-shell .inner-next{padding-block:24px}}
