@@ -27,3 +27,10 @@
 @media(max-width:850px){.ct-service-carousel .card-carousel-track>button{flex-basis:calc((100% - 14px)/2)}}
 @media(max-width:560px){.ct-service-carousel .card-carousel-track>button{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){.ct-service-carousel .card-carousel-track>button{transition:none}}
+/* Reduce excess vertical gaps between contact sections, including around the carousel. */
+.contact-page .ct-section{padding-block:50px}
+.contact-page .ct-heading{margin-bottom:30px}
+.contact-page .ct-services{padding-block:32px}
+.contact-page .ct-process{padding-block:32px}
+.contact-page .ct-final{padding-bottom:50px}
+@media(max-width:560px){.contact-page .ct-section{padding-block:38px}.contact-page .ct-services,.contact-page .ct-process{padding-block:28px}.contact-page .ct-final{padding-bottom:38px}}
