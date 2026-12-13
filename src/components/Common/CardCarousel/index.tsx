@@ -37,8 +37,10 @@ export default function CardCarousel({ children, label }: { children: ReactNode;
 
   return <div className="card-carousel" role="region" aria-roledescription="carousel" aria-label={label}
     onFocusCapture={() => setFocusPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocusPaused(false); }}>
-    <div className="card-carousel-track" ref={viewport} tabIndex={0} aria-label={`${label} cards`}>
-      {children}
+    <div className="card-carousel-window">
+      <div className="card-carousel-track" ref={viewport} tabIndex={0} aria-label={`${label} cards`}>
+        {children}
+      </div>
     </div>
     <div className="card-carousel-controls"><span>Explore more <span aria-hidden="true">→</span></span><div>
       <button type="button" onClick={() => move(-1)} aria-label={`Previous ${label} cards`}>←</button>

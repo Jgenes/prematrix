@@ -200,3 +200,7 @@ footer{background:#101b30!important;color:#d8e1f1} footer h2,footer .text-black,
 @media(max-width:600px){.card-carousel-track>.solution-card,.card-carousel-track>.value-card{flex-basis:86%}}
 
 .card-carousel-track::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* Clip native scrollbar space in browsers that ignore scrollbar styling, while retaining touch and keyboard scrolling. */
+.card-carousel-window{overflow:hidden}
+.card-carousel-window .card-carousel-track{margin-bottom:-24px;padding-bottom:39px}
