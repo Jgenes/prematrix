@@ -234,7 +234,46 @@ footer{background:#101b30!important;color:#d8e1f1} footer h2,footer .text-black,
 .orbit-service-7{right:5%;top:3%}
 .orbit-service-8{left:4%;top:80%}
 @media(max-width:700px){.hero-orbit .orbit-service{width:37%;min-height:50px;padding:6px 8px}.hero-orbit .orbit-service span{font-size:7px}.hero-orbit .orbit-service strong{font-size:9px;line-height:1.2;margin-top:3px}}
-@media(prefers-reduced-motion:reduce){.hero-orbit .orbit-service{transition:none}}
+
+/* Floating motion for the home orbit: cards drift on independent timings so the constellation never looks synchronised. Each card owns its duration and negative delay so the drift is staggered from the first frame. */
+.hero-orbit .orbit-service{animation:orbit-float 7s ease-in-out infinite;will-change:transform;transition:border-color .2s,background-color .2s,scale .25s,box-shadow .25s}
+.hero-orbit .orbit-service:hover{animation-play-state:paused;scale:1.035;box-shadow:0 14px 34px #050a1a80}
+.hero-orbit .orbit-service-1{animation-duration:6.4s;animation-delay:-1.1s}
+.hero-orbit .orbit-service-2{animation-duration:7.8s;animation-delay:-3.4s}
+.hero-orbit .orbit-service-3{animation-duration:6.9s;animation-delay:-2.2s}
+.hero-orbit .orbit-service-4{animation-duration:7.4s;animation-delay:-4.6s}
+.hero-orbit .orbit-service-5{animation-duration:6.6s;animation-delay:-.7s}
+.hero-orbit .orbit-service-6{animation-duration:8.1s;animation-delay:-5.3s}
+.hero-orbit .orbit-service-7{animation-duration:7.1s;animation-delay:-2.8s}
+.hero-orbit .orbit-service-8{animation-duration:6.8s;animation-delay:-4s}
+.hero-orbit-core{animation:orbit-core-float 9s ease-in-out infinite;will-change:transform}
+.hero-orbit .hero-orbit-ring{animation:orbit-ring-pulse 8s ease-in-out infinite}
+.hero-orbit .ring-two{animation-duration:9.5s;animation-delay:-1.8s}
+.hero-orbit .ring-three{animation-duration:11s;animation-delay:-3.6s}
+.hero-orbit:before{animation:orbit-axis-breathe 10s ease-in-out infinite}
+.hero-orbit:after{animation:orbit-axis-breathe 10s ease-in-out -5s infinite}
+.hero-orbit .orbit-dot{animation:orbit-dot-twinkle 4.5s ease-in-out infinite}
+.hero-orbit .dot-two{animation-duration:5.4s;animation-delay:-2.1s}
+@keyframes orbit-float{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  30%{transform:translate3d(4px,-11px,0) rotate(.4deg)}
+  60%{transform:translate3d(-4px,-5px,0) rotate(-.3deg)}
+  80%{transform:translate3d(2px,-8px,0) rotate(.2deg)}
+}
+@keyframes orbit-core-float{
+  0%,100%{transform:translate3d(0,0,0);box-shadow:0 0 60px #4a6cf780}
+  50%{transform:translate3d(0,-7px,0);box-shadow:0 0 95px #4a6cf7b3}
+}
+@keyframes orbit-ring-pulse{
+  0%,100%{opacity:.7;transform:scale(1)}
+  50%{opacity:1;transform:scale(1.02)}
+}
+@keyframes orbit-axis-breathe{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes orbit-dot-twinkle{0%,100%{opacity:.6;transform:scale(.85);box-shadow:0 0 10px #7691ff}50%{opacity:1;transform:scale(1.12);box-shadow:0 0 24px #7691ff}}
+@media(prefers-reduced-motion:reduce){
+  .hero-orbit .orbit-service{transition:none;animation:none}
+  .hero-orbit-core,.hero-orbit-ring,.hero-orbit:before,.hero-orbit:after,.orbit-dot{animation:none}
+}
 
 /* Compact the vertical transitions between homepage sections without changing the hero/header clearance. */
 .client-strip{padding-block:24px}
