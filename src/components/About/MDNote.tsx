@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import CardCarousel from "@/components/Common/CardCarousel";
 import { FiArrowUpRight, FiShield, FiTrendingUp, FiDollarSign, FiLayers, FiCheckCircle, FiLock, FiActivity, FiMapPin, FiFileText } from "react-icons/fi";
 
@@ -26,6 +25,27 @@ export function ValueSection() {
 }
 
 export function LeadershipSection() {
-  return <section className="leadership-section"><div className="container leadership-layout"><div className="leadership-visual leadership-portrait"><Image src="/images/team/managing-director.jpg" alt="Samwel Phillip Madauda, Managing Director of PrimeMatrix Tanzania" fill sizes="(max-width: 700px) 100vw, 45vw" /><div className="leadership-portrait-caption"><span>PRIMEMATRIX / TANZANIA</span><strong>Thinking beyond technology<span>.</span></strong><span>SECURE. COMPLIANT. SCALABLE.</span></div></div><div className="leadership-copy"><span className="editorial-label"><i /> EXECUTIVE LEADERSHIP</span><h2>A note from our<br />Managing Director.</h2><blockquote>&ldquo;Tanzania&apos;s economy is going digital at speed: instant payments, mobile money, open APIs, cloud adoption and a rising regulatory bar for security and data protection, including the Personal Data Protection Act, 2022. Institutions need a partner who can design, build, secure and run technology, and prove compliance while doing it. PrimeMatrix was created for exactly that. We bring engineering depth, regulatory fluency and disciplined delivery under one roof, so our clients can focus on their customers.&rdquo;</blockquote><div className="leadership-author"><div><strong>Samwel Phillip Madauda</strong><span>Managing Director, PrimeMatrix Tanzania Company Limited<br />Dar es Salaam, Tanzania</span></div><Link href="/about" aria-label="Read corporate standing"><FiArrowUpRight aria-hidden="true" /></Link></div><Link href="/about" className="leadership-link">Read Corporate Standing <span>↗</span></Link></div></div></section>
-  ;
+  return (
+    <section className="leadership-section">
+      <div className="container leadership-layout">
+        <div className="leadership-copy">
+          <span className="editorial-label"><i /> BOARD OF DIRECTORS</span>
+          <h2>A message from the<br />Board of Directors.</h2>
+          <blockquote>
+            &ldquo;Tanzania&apos;s economy is going digital at speed: instant payments, mobile money, open APIs, cloud adoption and a rising regulatory bar for security and data protection, including the Personal Data Protection Act, 2022. Institutions need a partner who can design, build, secure and run technology, and prove compliance while doing it. PrimeMatrix was created for exactly that. We bring engineering depth, regulatory fluency and disciplined delivery under one roof, so our clients can focus on their customers.&rdquo;
+          </blockquote>
+          <div className="leadership-author">
+            <div>
+              <strong>Board of Directors</strong>
+              <span>PrimeMatrix Tanzania Company Limited<br />Dar es Salaam, Tanzania</span>
+            </div>
+            <Link href="/about" aria-label="Read about PrimeMatrix">
+              <FiArrowUpRight aria-hidden="true" />
+            </Link>
+          </div>
+          <Link href="/about" className="leadership-link">Read Corporate Standing <span>↗</span></Link>
+        </div>
+      </div>
+    </section>
+  );
 }
